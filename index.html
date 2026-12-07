@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam walkthrough: radians and implicit differentiation – Edexcel 9MA0 Practice</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+body{font-family:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.ui{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+details[open]>summary .chev{transform:rotate(90deg)}.chev{transition:transform .15s}
+.tab.on{background:#1e1b4b;color:#fff}.tier.on{outline:2px solid #1e1b4b}
+canvas{width:100%;aspect-ratio:3/2;background:#fff;border:1px solid #cbd5e1;border-radius:6px}
+.opt.sel{border-color:#4338ca;background:#eef2ff}.opt.ok{border-color:#059669;background:#ecfdf5}.opt.bad{border-color:#dc2626;background:#fef2f2}
+.body p+p{margin-top:.6rem}.body ul{list-style:disc;margin:.5rem 0 0 1.25rem}.body li{margin-top:.25rem}
+.out{color:#4338ca;font-weight:600}.inn{color:#c2410c;font-weight:600}
+body.dark{background:#0f172a!important;color:#e2e8f0!important}.dark .bg-white{background:#1e293b!important}.dark .bg-slate-50{background:#273449!important}.dark .bg-slate-100{background:#0f172a!important}.dark .tab.bg-slate-100{background:#334155!important;color:#e2e8f0}.dark .bg-indigo-50{background:#1e1b4b!important}.dark .bg-indigo-100{background:#312e81!important}.dark .bg-indigo-200{background:#3730a3!important}.dark .bg-sky-50,.dark .bg-sky-100{background:#0c4a6e!important}.dark .bg-red-50{background:#3b1212!important}.dark .bg-emerald-50{background:#06352a!important}.dark .bg-amber-50{background:#3d2e07!important}
+.dark [class*=border-slate]{border-color:#475569!important}.dark .border-indigo-200,.dark .border-indigo-300{border-color:#6366f1!important}.dark .text-slate-500,.dark .text-slate-600,.dark .text-slate-700,.dark .text-slate-800{color:#cbd5e1!important}.dark .text-indigo-950,.dark .text-indigo-900,.dark .text-indigo-800,.dark .text-sky-900{color:#c7d2fe!important}.dark .text-emerald-900,.dark .text-emerald-800,.dark .text-emerald-700{color:#6ee7b7!important}.dark .text-red-900,.dark .text-red-800,.dark .text-red-700{color:#fca5a5!important}.dark .text-amber-800,.dark .text-amber-700{color:#fcd34d!important}
+.dark input:not([type=range]),.dark select,.dark textarea{background:#0f172a;color:#e2e8f0}.dark .opt.sel{background:#312e81}.dark .opt.ok{background:#064e3b}.dark .opt.bad{background:#7f1d1d}.dark .out{color:#a5b4fc}.dark .inn{color:#fdba74}.dark .katex [style*="4338ca"]{color:#a5b4fc!important}.dark .katex [style*="c2410c"]{color:#fdba74!important}.dark a{color:#a5b4fc}
+.chev::before{content:'';display:inline-block;border-left:.6em solid currentColor;border-top:.38em solid transparent;border-bottom:.38em solid transparent;vertical-align:middle}
+*:focus-visible{outline:3px solid #4338ca;outline-offset:2px}
+canvas.sq{aspect-ratio:1/1;max-width:420px}
+canvas.drag{aspect-ratio:1/1;max-width:520px;touch-action:none;cursor:crosshair}
+body.hc{background:#fff!important;color:#000!important}body.hc .text-slate-500,body.hc .text-slate-600,body.hc .text-slate-700{color:#111!important}
+body.hc [class*=border-slate]{border-color:#000!important}body.hc .bg-slate-100{background:#fff!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white">
+ <div class="max-w-4xl mx-auto px-4 py-5">
+  <h1 class="text-2xl sm:text-3xl font-bold">Exam walkthrough: radians and implicit differentiation</h1>
+  <p class="ui text-indigo-200 text-sm mt-1">Edexcel A-Level Mathematics 9MA0 · Topics 5.1 Radians and 7.5 Implicit differentiation · Practice after your lesson</p>
+  <div class="ui flex gap-2 mt-3 text-xs"><button id="tsz" aria-pressed="false" class="rounded border border-indigo-300 px-3 py-1">Larger text</button><button id="tdk" aria-pressed="false" class="rounded border border-indigo-300 px-3 py-1">Dark mode</button><button id="thc" aria-pressed="false" class="rounded border border-indigo-300 px-3 py-1">High contrast</button></div>
+ </div>
+</header>
+<nav class="ui bg-white border-b border-slate-200 sticky top-0 z-10">
+ <div class="max-w-4xl mx-auto px-2 py-2 flex gap-2">
+  <button class="tab on flex-1 rounded-md py-2 text-sm font-medium" data-tab="theory">Learn it</button>
+  <button class="tab flex-1 rounded-md py-2 text-sm font-medium bg-slate-100" data-tab="examples">Worked examples</button>
+  <button class="tab flex-1 rounded-md py-2 text-sm font-medium bg-slate-100" data-tab="practice">Practise it</button>
+  <button class="tab flex-1 rounded-md py-2 text-sm font-medium bg-slate-100" data-tab="spot">Spot the mistake</button>
+ </div>
+</nav>
+
+<main class="max-w-4xl mx-auto px-4 py-6">
+<section id="theory" class="space-y-3">
+ <div class="ui bg-indigo-50 border border-indigo-200 rounded-lg p-4 text-sm leading-relaxed">
+  <b>How to use this page.</b> Open each step below, then try the worked examples. They walk through two real exam questions one line at a time. Press <b>Show next step</b> to reveal the working.
+ </div>
+ <div id="cards" class="space-y-3"></div>
+</section>
+<section id="examples" class="space-y-4 hidden">
+ <div class="ui bg-indigo-50 border border-indigo-200 rounded-lg p-4 text-sm leading-relaxed">Try each question yourself first. Then press <b>Show next step</b> to reveal a hint, and again for the working. Every step says what we do and why.</div>
+</section>
+<section id="practice" class="hidden ui">
+ <div class="grid grid-cols-4 gap-2 mb-4 text-center">
+  <div class="bg-white rounded-lg border border-slate-200 p-2"><div class="text-xs text-slate-500">Score</div><div id="sScore" class="text-xl font-bold text-indigo-900">0</div></div>
+  <div class="bg-white rounded-lg border border-slate-200 p-2"><div class="text-xs text-slate-500">Streak</div><div id="sStreak" class="text-xl font-bold text-indigo-900">0</div></div>
+  <div class="bg-white rounded-lg border border-slate-200 p-2"><div class="text-xs text-slate-500">Best streak</div><div id="sBest" class="text-xl font-bold text-indigo-900">0</div></div>
+  <div class="bg-white rounded-lg border border-slate-200 p-2"><div class="text-xs text-slate-500">Accuracy</div><div id="sAcc" class="text-xl font-bold text-indigo-900">–</div></div>
+ </div>
+ <div class="flex flex-wrap items-center gap-2 mb-4 text-sm">
+  <button class="tier on rounded-full px-4 py-1.5 bg-white border border-slate-300" data-tier="all">All levels</button>
+  <button class="tier rounded-full px-4 py-1.5 bg-sky-50 border border-sky-300" data-tier="t1">Fundamental · 1 pt</button>
+  <button class="tier rounded-full px-4 py-1.5 bg-indigo-50 border border-indigo-300" data-tier="t2">Intermediate · 2 pts</button>
+  <button class="tier rounded-full px-4 py-1.5 bg-indigo-200 border border-indigo-500" data-tier="t3">Exam mastery · 3 pts</button>
+  <button class="tier rounded-full px-4 py-1.5 bg-slate-800 text-white border border-slate-800" data-tier="exam">Exam-style, multi-part</button>
+  <label class="ml-auto">Topic <select id="topicSel" class="border border-slate-300 rounded px-2 py-1"></select></label>
+ </div>
+ <div id="qBox" class="bg-white rounded-lg border border-slate-200 p-5"></div>
+ <div id="rep"></div>
+</section>
+<section id="spot" class="hidden ui">
+ <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4 text-sm leading-relaxed mb-4">Each question shows a student's working with <b>one mistake</b>. Click the first line that goes wrong. Then read why it is wrong and how to fix it. These are the mistakes that cost the most marks in the exam.</div>
+ <div id="spBox" class="bg-white rounded-lg border border-slate-200 p-5"></div>
+</section>
+</main>
+<footer class="ui text-center text-xs text-slate-500 pb-8">Questions are made up fresh each time. Type numbers and fractions like 2.5 or -3/4. Angles to 3 decimal places are accepted within a small margin.</footer>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function ty(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:false,macros:{"\\ne":"\\mathrel{\\char\"2260}","\\neq":"\\mathrel{\\char\"2260}"}})}
+const N=n=>String(+(+n).toFixed(2));
+function F(n){if(Number.isInteger(n))return String(n);for(let d=2;d<=12;d++){const k=n*d;if(Math.abs(k-Math.round(k))<1e-9){const r=Math.round(k);return(r<0?'-':'')+'\\frac{'+Math.abs(r)+'}{'+d+'}'}}return N(n)}
+const sg=n=>n<0?String(n):'+'+n;
+const lin=(a,b)=>{if(a===0)return String(b);let s=a===1?'x':a===-1?'-x':a+'x';return b>0?s+'+'+b:b<0?s+b:s};
+const xm=p=>p===0?'x':p>0?'x-'+p:'x+'+(-p);
+const pt=(x,y)=>'('+F(x)+', '+F(y)+')';
+const P=(x,y,l,c)=>Object.assign([x,y],{l,c});
+function nums(s){s=s.replace(/[−–]/g,'-');const m=s.match(/-?\d*\.?\d+\s*\/\s*-?\d*\.?\d+|-?\d*\.?\d+/g)||[];return m.map(t=>t.includes('/')?t.split('/').reduce((a,b)=>parseFloat(a)/parseFloat(b)):parseFloat(t))}
+
+/* ---------- plotting ---------- */
+function plot(cv,curves,v){
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||400;
+ cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
+ if(v.fit){const b=v.fit,w=Math.max(8,b.x1-b.x0,(b.y1-b.y0)*(W/H)),mx=(b.x0+b.x1)/2;v={...v,xmin:mx-w/2,xmax:mx+w/2,cy:(b.y0+b.y1)/2}}
+ const sc=W/(v.xmax-v.xmin),ymax=v.cy+H/sc/2,ymin=v.cy-H/sc/2,X=x=>(x-v.xmin)*sc,Y=y=>H-(y-ymin)*sc;
+ c.clearRect(0,0,W,H);c.font='11px system-ui';c.lineWidth=1;
+ const rg=v.xmax-v.xmin,pw=Math.pow(10,Math.floor(Math.log10(rg/10))),rr=rg/10/pw,st=Math.max(1,(rr<1.5?1:rr<3.5?2:rr<7.5?5:10)*pw);
+ for(let i=Math.ceil(v.xmin/st)*st;i<=v.xmax;i+=st){c.strokeStyle=i?'#e2e8f0':'#334155';c.beginPath();c.moveTo(X(i),0);c.lineTo(X(i),H);c.stroke();if(i){c.fillStyle='#64748b';c.fillText(N(i),X(i)+2,Y(0)+12)}}
+ for(let j=Math.ceil(ymin/st)*st;j<=ymax;j+=st){c.strokeStyle=j?'#e2e8f0':'#334155';c.beginPath();c.moveTo(0,Y(j));c.lineTo(W,Y(j));c.stroke();if(j){c.fillStyle='#64748b';c.fillText(N(j),X(0)+3,Y(j)-2)}}
+ curves.forEach(k=>{c.strokeStyle=k.c;c.lineWidth=k.w||2.2;c.setLineDash(k.d?[6,5]:[]);c.beginPath();let on=false;
+  for(let px=0;px<=W;px++){const x=v.xmin+px/sc,y=k.f(x);if(!isFinite(y)||Math.abs(y)>1e3){on=false;continue}on?c.lineTo(px,Y(y)):c.moveTo(px,Y(y));on=true}c.stroke()});
+ c.setLineDash([]);(v.segs||[]).forEach(s=>{c.strokeStyle=s.c;c.lineWidth=s.w||2;c.setLineDash(s.d?[4,4]:[]);c.beginPath();c.moveTo(X(s.x1),Y(s.y1));c.lineTo(X(s.x2),Y(s.y2));c.stroke()});
+ c.setLineDash([]);(v.pts||[]).forEach(p=>{if(!isFinite(p[0])||!isFinite(p[1]))return;c.fillStyle=p.c||'#1e1b4b';c.beginPath();c.arc(X(p[0]),Y(p[1]),5,0,7);c.fill();c.fillStyle='#0f172a';c.fillText(p.l||'',X(p[0])+7,Y(p[1])-7)})}
+
+/* auto-zoom: bounding box of everything that matters (curves over an x-interval, plus points); always includes the axes */
+function fit(items,pts=[]){let x0=0,x1=0,y0=0,y1=0;
+ items.forEach(([f,a,b])=>{x0=Math.min(x0,a);x1=Math.max(x1,b);for(let i=0;i<=240;i++){const x=a+(b-a)*i/240,y=f(x);if(isFinite(y)&&Math.abs(y)<1e3){y0=Math.min(y0,y);y1=Math.max(y1,y)}}});
+ pts.forEach(p=>{if(isFinite(p[0])&&isFinite(p[1])){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}});
+ const px=Math.max((x1-x0)*.12,.6),py=Math.max((y1-y0)*.12,.6);return{x0:x0-px,x1:x1+px,y0:y0-py,y1:y1+py}}
+/* ---------- interactive widgets ---------- */
+const R=(id,l,min,max,step,val)=>`<label class="block text-sm">${l} <b id="${id}V">${val}</b><input id="${id}" class="ctl w-full" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+const SEL=(id,l,o)=>`<label class="block text-sm">${l}<select id="${id}" class="ctl ml-2 border border-slate-300 rounded px-2 py-1">${o.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></label>`;
+const CK=(id,l,chk)=>`<label class="flex items-center gap-2 text-sm"><input id="${id}" class="ctl" type="checkbox" ${chk?'checked':''}> ${l}</label>`;
+const val=id=>{const x=+$('#'+id).value;const o=$('#'+id+'V');if(o)o.textContent=x;return x};
+const on=id=>$('#'+id).checked;
+const out=(w,h)=>{const e=$('#ro-'+w);e.innerHTML=h;ty(e);const c=cvs(w);if(c){c.setAttribute('role','img');c.setAttribute('aria-label','Graph. '+h.replace(/<[^>]+>/g,' ').replace(/\$/g,''))}};
+const cvs=w=>$('#cv-'+w);
+
+
+
+/* ===== FUNCTIONS AND CIRCLES WALKTHROUGH: LEARN IT ===== */
+/* ===== EXAM WALKTHROUGH: STAGE (RADIANS) + IMPLICIT DIFFERENTIATION: LEARN IT ===== */
+const PI=Math.PI;
+const O=s=>String.raw`\textcolor{#4338ca}{${s}}`,I=s=>String.raw`\textcolor{#c2410c}{${s}}`;
+const r2=n=>+(+n).toFixed(2),r3=n=>+(+n).toFixed(3),cl=(a,b)=>Math.abs(a-b)<.02;
+const stage=(r,th,ag,bc)=>{const arc=r*th,ob=r+bc,ang=(PI-th)/2,tri=.5*(ag/2)*ob*Math.sin(ang),sec=.5*r*r*th;return{arc,T:arc+2*bc,ob,ang,tri,sec,tot:2*tri+sec}};
+let svgN=0;
+const svgOpen=(w,h,label)=>{svgN++;return `<svg viewBox="0 0 ${w} ${h}" class="w-full my-2" style="max-width:${w}px;color:inherit" role="img" aria-label="${label}"><defs><marker id="ah${svgN}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`};
+const stx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||15}" fill="${o.c||'currentColor'}" font-family="system-ui,sans-serif"${o.i?' font-style="italic"':''}${o.b?' font-weight="700"':''}>${t}</text>`;
+const sln=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.c||'currentColor'}" stroke-width="${o.w||1.5}"${o.d?' stroke-dasharray="5 4"':''}${o.ar?` marker-end="url(#ah${svgN})"`:''}${o.op?` stroke-opacity="${o.op}"`:''}/>`;
+/* general graph drawn as SVG */
+function svgGraph(o){const w=o.w||460,h=o.h||300,m=34,{x0,x1,y0,y1}=o,sx=(w-2*m)/(x1-x0),sy=(h-2*m)/(y1-y0),X=x=>m+(x-x0)*sx,Y=y=>h-m-(y-y0)*sy,st=o.st||1;
+ let s=svgOpen(w,h,o.label||'Graph');
+ for(let i=Math.ceil(x0/st)*st;i<=x1;i+=st){s+=sln(X(i),Y(y0),X(i),Y(y1),{op:i?.13:.8,w:1});if(i)s+=stx(X(i),Y(0)+14,i,{s:11,c:'currentColor'})}
+ for(let j=Math.ceil(y0/st)*st;j<=y1;j+=st){s+=sln(X(x0),Y(j),X(x1),Y(j),{op:j?.13:.8,w:1});if(j)s+=stx(X(0)-5,Y(j)+4,j,{s:11,a:'end'})}
+ (o.lines||[]).forEach(l=>{s+=sln(X(l.x1),Y(l.y1),X(l.x2),Y(l.y2),{c:l.c,d:l.d,w:l.w||1.8})});
+ (o.curves||[]).forEach(c=>{let d='',on=false,pv=null;for(let i=0;i<=500;i++){const x=x0+(x1-x0)*i/500,y=c.f(x);if(!isFinite(y)||y<y0||y>y1||(pv!==null&&Math.abs(y-pv)>(y1-y0)*.8)){on=false;pv=isFinite(y)?y:null;continue}d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true;pv=y}
+  s+=`<path d="${d}" fill="none" stroke="${c.c||'#4338ca'}" stroke-width="2.6"/>`});
+ (o.pts||[]).forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="${p.c||'currentColor'}"/>`+stx(X(p[0])+(p.dx||8),Y(p[1])+(p.dy||-8),p.l||'',{a:'start',s:13,c:p.c||'currentColor',b:1})});
+ (o.texts||[]).forEach(t=>{s+=stx(X(t.x),Y(t.y),t.t,{c:t.c,a:t.a||'start',s:13,b:1})});
+ return s+'</svg>'}
+const machine=()=>{let s=svgOpen(480,120,'Number machine: x goes in, times 2, plus 1, and 2x plus 1 comes out');const bx=(x,t,col)=>`<rect x="${x}" y="40" width="82" height="42" rx="8" fill="none" stroke="${col||'currentColor'}" stroke-width="2"/>`+stx(x+41,67,t,{b:1,c:col});
+ return s+stx(30,67,'x',{i:1,s:18})+sln(48,61,86,61,{ar:1})+bx(90,'× 2','#4338ca')+sln(174,61,210,61,{ar:1})+bx(214,'+ 1','#4338ca')+sln(298,61,336,61,{ar:1})+stx(360,67,'2x + 1',{b:1,s:18,a:'start'})+stx(30,28,'input',{s:12,a:'start'})+stx(360,28,'output',{s:12,a:'start'})+stx(214,106,'the rule of f',{s:12,c:'#4338ca',a:'start'})+'</svg>'};
+
+/* Figure 1 as printed in the exam paper: the plan view of the stage (a sketch, not to scale) */
+function fig1(o={}){const r=100,th=2.3,O0=[240,245],ao=62.5,ob=130.8,h=th/2,pt=(d,a,s)=>[O0[0]+s*d*Math.sin(a),O0[1]-d*Math.cos(a)];
+ const Pp={O:O0,A:[O0[0]-ao,O0[1]],G:[O0[0]+ao,O0[1]],C:pt(r,h,-1),E:pt(r,h,1),D:[O0[0],O0[1]-r],B:pt(ob,h,-1),F:pt(ob,h,1)};
+ const L=(a,b,x={})=>sln(Pp[a][0],Pp[a][1],Pp[b][0],Pp[b][1],x),T=(k,dx,dy,t,x={})=>stx(Pp[k][0]+dx,Pp[k][1]+dy,t||k,Object.assign({i:1,s:15},x));
+ let s=svgOpen(480,365,'Figure 1: plan view of a stage. Triangles ABO and GFO either side of a sector OCDEO with angle COE of '+(o.ang||'2.3 rad')+' and arc length CDE of '+(o.arc||'27.6 m'));
+ if(o.fill)s+=`<polygon points="${Pp.A} ${Pp.B} ${Pp.O}" fill="#4338ca" fill-opacity=".2"/><polygon points="${Pp.G} ${Pp.F} ${Pp.O}" fill="#4338ca" fill-opacity=".2"/><path d="M${Pp.O} L${Pp.C} A${r} ${r} 0 0 1 ${Pp.E} Z" fill="#c2410c" fill-opacity=".2"/>`;
+ s+=stx(240,32,'FRONT OF STAGE',{b:1,s:15})+L('B','A')+L('A','G')+L('G','F')+L('B','C')+L('E','F')+L('O','C',{d:1,op:.8,w:1.2})+L('O','E',{d:1,op:.8,w:1.2})+`<path d="M${Pp.C} A${r} ${r} 0 0 1 ${Pp.E}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+ const a1=[O0[0]-16*Math.sin(h),O0[1]-16*Math.cos(h)],a2=[O0[0]+16*Math.sin(h),O0[1]-16*Math.cos(h)];
+ s+=`<path d="M${a1} A16 16 0 0 1 ${a2}" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
+ s+=T('B',-16,-4)+T('C',-14,-9)+T('D',-34,-10)+T('E',8,-9)+T('F',14,-4)+T('A',-16,20)+T('O',0,24,'O',{a:'middle'})+T('G',12,20)+stx(300,Pp.D[1]-14,o.arc||'27.6m',{s:14})+stx(240,O0[1]-24,o.ang||'2.3 rad',{s:14})+stx(240,O0[1]+46,o.ag||'15m',{s:14})+stx(240,328,'BACK OF STAGE',{b:1,s:15})+stx(372,70,'Diagram NOT',{a:'start',b:1,s:12})+stx(372,86,'accurately drawn',{a:'start',b:1,s:12});
+ if(o.ex)s+=o.ex(Pp,stx,sln);
+ return s+stx(240,354,'Figure 1',{b:1,s:14})+'</svg>'}
+function sectorDraw(cv,r,th){const Wd=cv.clientWidth||420,Ht=Math.round(Wd*.7),dpr=window.devicePixelRatio||1;cv.style.height=Ht+'px';cv.width=Wd*dpr;cv.height=Ht*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);c.clearRect(0,0,Wd,Ht);
+ const s=Math.min((Wd-90)/12,(Ht-60)/12),cx=Wd/2-0.2*r*s,cy=Ht-30,a0=Math.PI/2-th/2,a1=Math.PI/2+th/2,X=(rr,a)=>cx+rr*s*Math.cos(a),Y=(rr,a)=>cy-rr*s*Math.sin(a);
+ c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,r*s,-a1,-a0);c.closePath();c.fillStyle='rgba(194,65,12,.18)';c.fill();c.strokeStyle='#475569';c.lineWidth=2;c.stroke();
+ c.strokeStyle='#4338ca';c.lineWidth=4;c.beginPath();c.arc(cx,cy,r*s,-a1,-a0);c.stroke();
+ c.strokeStyle='#0f172a';c.lineWidth=1.4;c.beginPath();c.arc(cx,cy,22,-a1,-a0);c.stroke();
+ c.fillStyle='#0f172a';c.font='14px system-ui,sans-serif';c.textAlign='center';c.fillText('θ = '+th,cx,cy-30);c.textAlign='right';c.fillText('r = '+r,(cx+X(r,a1))/2-8,(cy+Y(r,a1))/2);c.textAlign='center';c.fillStyle='#4338ca';c.fillText('arc s',X(r+.9,PI/2),Y(r+.9,PI/2)+0)}
+const W={
+rad:{ctl:R('rr','Radius r =',2,12,1,8)+R('rt','Angle θ (radians) =',.2,3,.1,1.5)+'<p class="text-sm text-slate-600"><span class="out">Indigo</span>: the arc. Orange: the sector. The angle must be in <b>radians</b>.</p>',
+ draw(){const r=val('rr'),th=val('rt');sectorDraw(cvs('rad'),r,th);const fr=th/(2*PI);
+  out('rad',String.raw`The sector is $\frac{\theta}{2\pi}=${N(r3(fr))}$ of a whole circle.<br><b>Arc length</b> $s=r\theta=${r}\times${th}=${N(r2(r*th))}$ (the same fraction of the circumference $2\pi r$).<br><b>Area</b> $A=\frac12r^2\theta=\frac12\times${r*r}\times${th}=${N(r2(.5*r*r*th))}$ (the same fraction of $\pi r^2$).`)}},
+tan:{ctl:R('tx','x =',-6,3.5,.25,-2)+'<p class="text-sm text-slate-600">The curve is $x^3+2xy+3y^2=47$. The point moves along its upper part.</p>',
+ draw(){const x=val('tx'),Dd=x*x-3*x*x*x+141,yy=(-x+Math.sqrt(Dd))/3,den=2*x+6*yy,num=3*x*x+2*yy,m=-num/den,q=a=>N(r2(a));
+  const f1=t=>{const d=t*t-3*t*t*t+141;return d<0?NaN:(-t+Math.sqrt(d))/3},f2=t=>{const d=t*t-3*t*t*t+141;return d<0?NaN:(-t-Math.sqrt(d))/3};
+  const segs=[];if(Math.abs(den)>1e-6){const n=-1/m;segs.push({x1:x-2,y1:yy-2*m,x2:x+2,y2:yy+2*m,c:'#ea580c',w:2.5});if(Math.abs(m)>1e-6)segs.push({x1:x-2,y1:yy-2*n,x2:x+2,y2:yy+2*n,c:'#0f172a',w:1.8,d:1});else segs.push({x1:x,y1:yy-3,x2:x,y2:yy+3,c:'#0f172a',w:1.8,d:1})}
+  plot(cvs('tan'),[{f:f1,c:'#4338ca'},{f:f2,c:'#4338ca'}],{fit:{x0:x-5,x1:x+5,y0:yy-3.4,y1:yy+3.4},segs,pts:[P(x,yy,'P')]});
+  out('tan',Math.abs(den)<1e-6?String.raw`At this point $2x+6y=0$, so the tangent is vertical and the normal is horizontal.`:String.raw`$P=(${x},${q(yy)})$.<br>$\frac{dy}{dx}=-\frac{3x^2+2y}{2x+6y}=-\frac{${q(num)}}{${q(den)}}=${q(m)}$ (the <span class="inn">orange tangent</span>).<br>Normal gradient $=-\frac{1}{m}=${Math.abs(m)<1e-6?'\\text{vertical}':q(-1/m)}$ (the dashed line).`)}}};
+const wb=(id,tt)=>`<div data-wid="${id}" class="grid md:grid-cols-2 gap-4 mt-4"><div class="ui space-y-3">${tt?`<p class="text-sm font-semibold text-indigo-900">Try it: <span class="font-normal text-slate-700">${tt}</span></p>`:''}<div class="pctl space-y-3">${W[id].ctl}</div></div><div><canvas id="cv-${id}"></canvas><div id="ro-${id}" aria-live="polite" class="ui text-sm mt-3 leading-relaxed bg-slate-50 border border-slate-200 rounded p-3"></div></div></div>`;
+const PRED={},PD={};
+const ringL=(a,b,r)=>{const o=[];for(let i=0;i<100;i++){const t1=2*PI*i/100,t2=2*PI*(i+1)/100;o.push({x1:a+r*Math.cos(t1),y1:b+r*Math.sin(t1),x2:a+r*Math.cos(t2),y2:b+r*Math.sin(t2),c:'#4338ca',w:2.4})}return o};
+const KEY=String.raw`<p class="mt-2 text-sm"><b>Colour key:</b> <span class="out">indigo</span> is the shape or term we are working on and <span class="inn">orange</span> is the extra factor we must not forget.</p>`;
+function setCtl(o){Object.entries(o).forEach(([k,v])=>{const e=document.getElementById(k);if(e.type==='checkbox')e.checked=v;else e.value=v;e.dispatchEvent(new Event('input'))})}
+function initPred(card){const id=card.dataset.pred,body=card.querySelector('.pbody'),ctl=card.closest('[data-wid]').querySelector('.pctl');let q=null,opts=[],ch=null,unlocked=false,shown=false;
+ const lock=f=>{ctl.querySelectorAll('.ctl').forEach(c=>c.disabled=f);ctl.classList.toggle('opacity-50',f)};
+ function ask(){q=PRED[id]();opts=predOpts(q.opts);ch=null;shown=false;setCtl(PD[id]);if(!unlocked)lock(true);
+  body.innerHTML=`<p class="font-semibold text-indigo-950 mb-1">Predict first</p><p>${q.txt}</p><div class="space-y-1 my-2" role="radiogroup" aria-label="Your prediction">${opts.map((o,i)=>`<button type="button" class="popt w-full text-left border-2 border-slate-200 bg-white rounded px-3 py-1.5" role="radio" aria-checked="false" data-i="${i}">${o.p}</button>`).join('')}</div><div class="pf" aria-live="polite"></div><div class="flex flex-wrap gap-2 mt-2"><button type="button" class="pgo rounded bg-indigo-900 text-white px-3 py-1.5 opacity-50" disabled>Show me on the diagram</button>${unlocked?'':'<button type="button" class="pskip rounded border border-slate-300 bg-white px-3 py-1.5">Skip: explore freely</button>'}</div>`;ty(body);
+  const go=body.querySelector('.pgo');
+  body.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{if(shown)return;ch=+b.dataset.i;body.querySelectorAll('.popt').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});b.classList.add('sel');b.setAttribute('aria-checked','true');go.disabled=false;go.classList.remove('opacity-50')});
+  go.onclick=()=>{if(shown){ask();return}shown=true;const ok=opts[ch].ok;setCtl(q.set);unlocked=true;lock(false);
+   body.querySelectorAll('.popt').forEach((x,i)=>{if(opts[i].ok)x.classList.add('ok');else if(i===ch)x.classList.add('bad')});
+   body.querySelector('.pf').innerHTML=`<p class="mt-1 ${ok?'text-emerald-800':'text-red-800'}"><b>${ok?'Correct.':'Not quite.'}</b> The answer is <b>${opts.find(o=>o.ok).p}</b>. ${q.why} Now look at the diagram and the working under it.</p>`;ty(body.querySelector('.pf'));
+   go.textContent='Try another prediction';const sk=body.querySelector('.pskip');if(sk)sk.remove();
+   S.pr=S.pr||{n:0,ok:0};S.pr.n++;if(ok)S.pr.ok++;save();report()};
+  const sk=body.querySelector('.pskip');if(sk)sk.onclick=()=>{unlocked=true;lock(false);body.innerHTML='<button type="button" class="pagain rounded border border-indigo-300 bg-white px-3 py-1.5">Test myself with a prediction</button>';body.querySelector('.pagain').onclick=ask}}
+ ask()}
+
+
+
+/* ===== LEARN IT, TWO PARTS ===== */
+const triFig=()=>{let s=svgOpen(320,210,'A triangle with two sides a and b and the angle C between them');
+ s+=`<polygon points="40,175 280,175 170,35" fill="#4338ca" fill-opacity=".08" stroke="currentColor" stroke-width="2"/>`;
+ s+=stx(88,98,'a',{c:'#4338ca',b:1,s:20,a:'end'})+stx(240,98,'b',{c:'#4338ca',b:1,s:20,a:'start'})+`<path d="M155 66 A34 34 0 0 0 185 66" fill="none" stroke="#c2410c" stroke-width="3"/>`+stx(170,92,'C',{c:'#c2410c',b:1,s:19})+stx(170,198,'the third side is not used',{s:12});
+ return s+'</svg>'};
+const box=h=>`<div class="rounded-lg border border-indigo-200 bg-indigo-50/60 p-3 my-3">${h}</div>`;
+const TH=[
+/* ---------------- PART A ---------------- */
+['rad','A1 · What a sector is, and the two formulae',String.raw`<p>A <b>sector</b> is a slice of a circle, like a slice of pizza. It is described by two numbers:</p>
+<ul class="list-disc ml-5"><li>the <b>radius</b> $${O('r')}$ (the length of the two straight edges)</li><li>the <b>angle</b> $${I('\\theta')}$ at the centre, which must be in <b>radians</b> ($\pi$ radians $=180^\circ$)</li></ul>
+${box(String.raw`<p class="mb-1"><b>Arc length</b> (the curved edge):</p>$$s=${O('r')}\,${I('\\theta')}$$<p class="mb-1"><b>Area of the sector:</b></p>$$A=\frac12\,${O('r')}^2\,${I('\\theta')}$$`)}
+<p><b>Where they come from (GCSE).</b> A sector is the fraction $\frac{\theta}{2\pi}$ of a whole circle. The arc is that fraction of the circumference $2\pi r$, so $s=\frac{\theta}{2\pi}\times2\pi r=r\theta$. The area is that fraction of $\pi r^2$, so $A=\frac{\theta}{2\pi}\times\pi r^2=\frac12r^2\theta$.</p>
+<p class="mt-2 text-sm"><b>Colour key:</b> the radius $${O('r')}$ is <span class="out">indigo</span> and the angle $${I('\\theta')}$ is <span class="inn">orange</span>, every time we use them below.</p>`,'Change the radius and the angle. Watch the arc length and the area change, and see what fraction of a circle the sector is.'],
+['ang','A2 · Angles on a straight line and congruent shapes',String.raw`<p>This is Figure 1 from exam question 10: a stage plan with a <b>sector</b> in the middle and two <b>triangles</b> either side.</p>
+${fig1()}
+<p>Three facts you need:</p>
+<ol class="list-decimal ml-5 space-y-2">
+<li><b>Angles on a straight line add up to $\pi$</b> ($=180^\circ$). $AOG$ is a straight line, so the three angles at $O$ sit side by side and add up to $\pi$:
+$$\angle AOB+\angle COE+\angle GOF=\pi$$</li>
+<li><b>Congruent</b> means exactly the same shape and size. Triangles $ABO$ and $GFO$ are congruent, so matching angles are equal ($\angle AOB=\angle GOF$) and matching sides are equal ($AO=GO$ and $BC=EF$).</li>
+<li><b>Show that</b> means: start from the facts you are given, show every step, and finish at the answer you were told to reach.</li></ol>`,''],
+['tri','A3 · The area of a triangle $\\frac12ab\\sin C$',String.raw`<p>When you know <b>two sides</b> of a triangle and the <b>angle between them</b>, the area is</p>
+${box(String.raw`$$\text{Area}=\frac12\,${O('a')}\,${O('b')}\,\sin ${I('C')}$$`)}
+<p>$${O('a')}$ and $${O('b')}$ are the two sides and $${I('C')}$ is the angle <b>between</b> those two sides (the angle that they both touch).</p>
+${triFig()}
+<p>Put your calculator in <b>radian mode</b> when the angle is in radians. $\sin 0.5$ in degree mode gives the wrong answer.</p>`,''],
+['plan','A4 · Splitting a plan into shapes (planning part (c))',String.raw`<p>To find the area of a shape like the stage, <b>split it into shapes you know</b> and add the areas. In Figure 1 the <span class="out">two triangles</span> are shaded indigo and the <span class="inn">sector</span> is shaded orange.</p>
+${fig1({fill:1})}
+${box(String.raw`<p class="mb-1"><b>Total area</b> $=2\times$ (area of triangle $ABO$) $+$ (area of sector $OCDEO$)</p>`)}
+<p>To use the triangle formula you need three things. Here is where each one comes from:</p>
+<ul class="list-disc ml-5 space-y-1"><li>$AO$: half of $AOG$, because the triangles are congruent.</li><li>$OB=OC+CB$: the radius of the sector plus the extra length $CB$.</li><li>$\angle AOB$: from angles on a straight line (A2).</li></ul>
+<p>The length $CB$ comes from the front of the stage: $BCDEF=BC+\text{arc }CDE+EF$, and $BC=EF$.</p>`,''],
+['errA','A5 · Common mistakes, and the formula booklet',String.raw`<p>The Edexcel formulae booklet does <b>not</b> give you $s=r\theta$, $A=\frac12r^2\theta$ or $\frac12ab\sin C$. Learn all three. Check your own copy of the booklet before the exam.</p><div class="space-y-3 mt-3">
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>1. Mixing up the two formulae.</b><br>Arc length is $r\theta$. Area is $\frac12r^2\theta$. The arc has no square and no half.</div>
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>2. Forgetting to halve.</b><br>Two equal angles share $\pi-2.3$ between them, so each is $\frac{\pi-2.3}{2}$.</div>
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>3. Using only part of a length.</b><br>$OB=OC+CB$, not just $CB$. Add the radius.</div>
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>4. Wrong angle in the triangle formula.</b><br>$C$ must be the angle <b>between</b> the two sides you use.</div></div>
+<button onclick="goTab('spot')" class="ui mt-4 rounded-md bg-indigo-900 text-white px-4 py-2 text-sm">Go to Spot the mistake</button>`,''],
+/* ---------------- PART B ---------------- */
+['why','B1 · What is "implicit" differentiation?',String.raw`<p>Usually $y$ is given on its own, like $y=3x^2+1$. This is an <b>explicit</b> equation, and we differentiate it directly.</p>
+<p>Sometimes $x$ and $y$ are <b>mixed together</b>, like $x^3+2xy+3y^2=47$. We cannot easily write $y=\dots$, so we differentiate the whole equation as it is. This is <b>implicit differentiation</b>.</p>
+${box(String.raw`<p class="mb-1"><b>The idea:</b> differentiate <i>both sides</i>, term by term, with respect to $x$. Then rearrange to find $\dfrac{dy}{dx}$.</p>`)}
+<p>There are two things that look new, and each gets its own step:</p>
+<ol class="list-decimal ml-5"><li>terms with only $y$ in them, like $3y^2$ (step B2),</li><li>terms with $x$ and $y$ multiplied, like $2xy$ (step B3).</li></ol>
+<p>Everything else is differentiation you already know.</p>`,''],
+['ychain','B2 · Why a $y$ term gets "times $\\frac{dy}{dx}$"',String.raw`<p>This is the step students find hardest, so we go slowly. The key idea: <b>$y$ is a function of $x$</b>, so a $y$ term is a function of a function, and we need the <b>chain rule</b>.</p>
+<p><b>Start with something you know.</b> Differentiate $(3x)^2$:</p>
+<ol class="list-decimal ml-5 space-y-1"><li>Outside (the squaring): $2\times(3x)$. Copy the inside.</li><li>Inside is $3x$. Its derivative is $3$.</li><li>Multiply: $2(3x)\times3=18x$.</li></ol>
+<p><b>Now do the same with $y^2$.</b> $y^2$ is "$y$, squared", so:</p>
+<ol class="list-decimal ml-5 space-y-1"><li><span class="out">Outside</span> (the squaring): $2\times y$. Copy the inside. That is $${O('2y')}$.</li><li><span class="inn">Inside</span> is $y$. Its derivative <b>with respect to $x$</b> is $\frac{dy}{dx}$. We cannot simplify it, because we do not know $y$ as a function of $x$. That is $${I('\\dfrac{dy}{dx}')}$.</li><li>Multiply: $$\frac{d}{dx}(y^2)=${O('2y')}\times${I('\\dfrac{dy}{dx}')}$$</li></ol>
+${box(String.raw`<p><b>The rule for $y$ terms:</b> differentiate as normal, then multiply by $\dfrac{dy}{dx}$.</p><table class="ui w-full text-sm mt-2"><thead><tr class="text-left"><th class="p-1">Term</th><th class="p-1">Differentiate as normal</th><th class="p-1">Then multiply by</th><th class="p-1">Result</th></tr></thead><tbody>
+<tr class="border-t border-slate-300"><td class="p-1">$x^2$</td><td class="p-1">$2x$</td><td class="p-1">(nothing needed, it is already $x$)</td><td class="p-1">$2x$</td></tr>
+<tr class="border-t border-slate-300"><td class="p-1">$y^2$</td><td class="p-1">$${O('2y')}$</td><td class="p-1">$${I('\\frac{dy}{dx}')}$</td><td class="p-1">$${O('2y')}${I('\\frac{dy}{dx}')}$</td></tr>
+<tr class="border-t border-slate-300"><td class="p-1">$3y^2$</td><td class="p-1">$${O('6y')}$</td><td class="p-1">$${I('\\frac{dy}{dx}')}$</td><td class="p-1">$${O('6y')}${I('\\frac{dy}{dx}')}$</td></tr>
+<tr class="border-t border-slate-300"><td class="p-1">$y^3$</td><td class="p-1">$${O('3y^2')}$</td><td class="p-1">$${I('\\frac{dy}{dx}')}$</td><td class="p-1">$${O('3y^2')}${I('\\frac{dy}{dx}')}$</td></tr>
+<tr class="border-t border-slate-300"><td class="p-1">$\sin y$</td><td class="p-1">$${O('\\cos y')}$</td><td class="p-1">$${I('\\frac{dy}{dx}')}$</td><td class="p-1">$${O('\\cos y')}${I('\\frac{dy}{dx}')}$</td></tr></tbody></table>`)}
+<p class="mt-2 text-sm"><b>Colour key:</b> <span class="out">indigo</span> is the derivative of the outside and <span class="inn">orange</span> is the derivative of the inside, $\frac{dy}{dx}$.</p>`,''],
+['prodrule','B3 · Terms like $2xy$: the product rule',String.raw`<p>In $2xy$, the $x$ and the $y$ are <b>multiplied</b>, and both change with $x$. For two things multiplied together we use the <b>product rule</b>.</p>
+${box(String.raw`<p class="mb-1"><b>Reminder: the product rule.</b> If $y=uv$ (two functions of $x$ multiplied), then</p>$$\frac{d}{dx}(uv)=${O('u')}\,${I("v'")}+${I('v')}\,${O("u'")}$$<p class="text-sm">In words: first times the derivative of the second, plus second times the derivative of the first. Write the four pieces $u$, $v$, $u'$, $v'$ in a box first.</p>`)}
+<p><b>For $2xy$, fill in the box:</b></p>
+<table class="ui text-sm"><tbody><tr><td class="pr-4">$${O('u')}=2x$</td><td class="pr-4">$${O("u'")}=2$</td></tr><tr><td class="pr-4">$${I('v')}=y$</td><td class="pr-4">$${I("v'")}=\dfrac{dy}{dx}$ (from B2: the derivative of $y$ with respect to $x$)</td></tr></tbody></table>
+<p class="mt-2">Put the pieces into the rule: $$${O('u')}${I("v'")}+${I('v')}${O("u'")}=2x\cdot\frac{dy}{dx}+y\cdot2=2x\frac{dy}{dx}+2y$$</p>
+<p class="mt-2 text-sm"><b>Colour key:</b> $${O('u')}$ and $${O("u'")}$ are <span class="out">indigo</span>. $${I('v')}$ and $${I("v'")}$ are <span class="inn">orange</span>.</p>`,''],
+['collect','B4 · Putting it together: differentiate, collect, factorise, divide',String.raw`<p>Follow these steps in this order every time:</p>
+<ol class="list-decimal ml-5 space-y-1"><li><b>Differentiate every term</b> on both sides with respect to $x$. Use B2 for $y$ terms and B3 for $xy$ terms. A number on its own differentiates to $0$.</li><li><b>Collect</b> all the terms that contain $\frac{dy}{dx}$ on one side, and everything else on the other.</li><li><b>Factorise</b> out $\frac{dy}{dx}$.</li><li><b>Divide</b> to get $\frac{dy}{dx}=\dots$</li></ol>
+<p>The answer is usually written in terms of <b>both $x$ and $y$</b>. That is fine.</p>`,''],
+['tan','B5 · Tangent and normal at a point',String.raw`<p>Once you have $\frac{dy}{dx}$ in terms of $x$ and $y$, put in the $x$ and $y$ of the point $P$. This gives the <b>gradient of the tangent</b>, $m$.</p>
+${box(String.raw`<ol class="list-decimal ml-5 space-y-1"><li>Substitute the point into $\frac{dy}{dx}$ to get $m$.</li><li><b>Normal gradient</b> $=-\dfrac1m$ (flip the fraction and change the sign). The normal is at right angles to the tangent.</li><li>Use $y-y_1=m(x-x_1)$ (GCSE).</li><li>For $ax+by+c=0$ with whole numbers: multiply to clear fractions, then move everything to one side.</li></ol>`)}
+<p>The curve below is the one from exam question 9. Move the point and compare the numbers with the tangent (orange) and the normal (dashed).</p>`,'Move the point along the curve. The normal is always at right angles to the tangent.'],
+['errB','B6 · Common mistakes, and the formula booklet',String.raw`<p>The Edexcel formulae booklet does <b>not</b> give you implicit differentiation or the product rule. Learn them. Check your own copy of the booklet before the exam.</p><div class="space-y-3 mt-3">
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>1. No $\frac{dy}{dx}$ on a $y$ term.</b><br>$\frac{d}{dx}(3y^2)=6y\frac{dy}{dx}$, not $6y$.</div>
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>2. Forgetting the product rule on $xy$.</b><br>$\frac{d}{dx}(2xy)=2x\frac{dy}{dx}+2y$, not $2y$.</div>
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>3. Putting $\frac{dy}{dx}$ on an $x$ term.</b><br>$\frac{d}{dx}(x^3)=3x^2$ only. $\frac{dy}{dx}$ only goes with $y$.</div>
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>4. Using the tangent gradient for the normal.</b><br>Flip it <b>and</b> change the sign. $-\frac{11}{13}$ becomes $\frac{13}{11}$.</div>
+<div class="border border-red-200 bg-red-50 rounded p-3"><b>5. Not clearing the fractions.</b><br>The question asks for whole numbers $a$, $b$, $c$. Multiply through by the denominator.</div></div>
+<button onclick="goTab('spot')" class="ui mt-4 rounded-md bg-indigo-900 text-white px-4 py-2 text-sm">Go to Spot the mistake</button>`,'']];
+const TEX={
+rad:[
+{q:String.raw`<b>Worked example 1: arc length.</b> A sector has radius 8 cm and angle 1.5 radians. Find the arc length.`,s:[
+ ['Step 1: choose the formula',String.raw`We want the <b>arc length</b>, so the formula is $$s=${O('r')}\,${I('\\theta')}$$`],
+ ['Step 2: read the numbers from the question',String.raw`Radius: $${O('r')}=${O('8')}$ cm. Angle: $${I('\\theta')}=${I('1.5')}$ radians.`],
+ ['Step 3: put the numbers into the formula',String.raw`Replace $${O('r')}$ with ${'$'}${O('8')}$ and $${I('\\theta')}$ with ${'$'}${I('1.5')}$: $$s=${O('8')}\times${I('1.5')}$$`],
+ ['Step 4: calculate',String.raw`$s=8\times1.5=12$. The arc length is <b>12 cm</b>.`]]},
+{q:String.raw`<b>Worked example 2: sector area.</b> The same sector (radius 8 cm, angle 1.5 radians). Find its area.`,s:[
+ ['Step 1: choose the formula',String.raw`We want the <b>area</b>, so the formula is $$A=\frac12\,${O('r')}^2\,${I('\\theta')}$$`],
+ ['Step 2: put the numbers into the formula',String.raw`$$A=\frac12\times${O('8')}^2\times${I('1.5')}$$ The radius is squared, so the square goes on the 8 only.`],
+ ['Step 3: work out the square first',String.raw`$8^2=64$, so $$A=\frac12\times64\times1.5$$`],
+ ['Step 4: calculate',String.raw`$\frac12\times64=32$, then $32\times1.5=48$. The area is <b>48 cm$^2$</b>.`]]},
+{q:String.raw`<b>Worked example 3: find the radius ("show that" style).</b> The arc of a sector has length 27.6 m and the angle is 2.3 radians. Show that the radius is 12 m.`,s:[
+ ['Step 1: choose the formula',String.raw`The arc length formula is $$s=${O('r')}\,${I('\\theta')}$$ and we want $${O('r')}$.`],
+ ['Step 2: read the numbers',String.raw`Arc length $s=27.6$. Angle $${I('\\theta')}=${I('2.3')}$.`],
+ ['Step 3: put the numbers into the formula',String.raw`$$27.6=${O('r')}\times${I('2.3')}$$`],
+ ['Step 4: rearrange to get $r$',String.raw`Divide both sides by ${'$'}${I('2.3')}$: $$${O('r')}=\frac{27.6}{${I('2.3')}}$$`],
+ ['Step 5: calculate and conclude',String.raw`$r=12$. So the radius is $12$ m, as we were asked to show. ✓`]]}],
+ang:[
+{q:String.raw`<b>Worked example.</b> $AOG$ is a straight line. A sector with angle 2 radians sits on it, with two equal angles $\alpha$ either side. Find $\alpha$ to 3 decimal places.`,s:[
+ ['Step 1: use the fact',String.raw`Angles on a straight line add up to $\pi$. The three angles are $\alpha$, $2$ and $\alpha$.`],
+ ['Step 2: write it as an equation',String.raw`$\alpha+2+\alpha=\pi$, which is $2\alpha+2=\pi$.`],
+ ['Step 3: solve for $\alpha$',String.raw`$2\alpha=\pi-2$, so $\alpha=\dfrac{\pi-2}{2}$.`],
+ ['Step 4: calculate (radian mode)',String.raw`$\pi-2=1.14159\ldots$, and half of that is $0.5708\ldots$. So $\alpha=0.571$ to 3 d.p.`]]}],
+tri:[
+{q:String.raw`<b>Worked example.</b> A triangle has two sides of length 6 m and 10 m, and the angle between them is 0.5 radians. Find its area.`,s:[
+ ['Step 1: choose the formula',String.raw`Two sides and the angle between them: $$\text{Area}=\frac12\,${O('a')}\,${O('b')}\,\sin ${I('C')}$$`],
+ ['Step 2: read the numbers',String.raw`Sides: $${O('a')}=${O('6')}$ and $${O('b')}=${O('10')}$. Angle between them: $${I('C')}=${I('0.5')}$.`],
+ ['Step 3: put the numbers into the formula',String.raw`$$\text{Area}=\frac12\times${O('6')}\times${O('10')}\times\sin ${I('0.5')}$$`],
+ ['Step 4: calculate (radian mode)',String.raw`$\frac12\times6\times10=30$ and $\sin0.5=0.4794\ldots$, so the area is $30\times0.4794\ldots=14.4$ m$^2$ (3 s.f.).`]]}],
+plan:[
+{q:String.raw`<b>Worked example.</b> The total front length $BCDEF$ of a stage is 30 m. The arc $CDE$ is 20 m. $BC=EF$. Find $BC$, and then $OB$ if the radius $OC$ is 8 m.`,s:[
+ ['Step 1: write the front length as a sum',String.raw`$BCDEF=BC+\text{arc }CDE+EF$, so $30=BC+20+EF$.`],
+ ['Step 2: use $BC=EF$',String.raw`$30=20+2\,BC$, so $2\,BC=10$.`],
+ ['Step 3: solve',String.raw`$BC=5$ m.`],
+ ['Step 4: find $OB$',String.raw`$B$, $C$ and $O$ are on one straight line, so $OB=OC+CB=8+5=13$ m.`]]}],
+ychain:[
+{q:String.raw`<b>Worked example 1.</b> Differentiate $y^2$ with respect to $x$.`,s:[
+ ['Step 1: spot the outside and the inside',String.raw`$y^2$ is "$y$ squared". Outside: the squaring. Inside: $y$.`],
+ ['Step 2: differentiate the outside',String.raw`The derivative of "something squared" is "2 times something". With something $=y$ this is $${O('2y')}$.`],
+ ['Step 3: differentiate the inside',String.raw`The inside is $y$. Its derivative with respect to $x$ is $${I('\\dfrac{dy}{dx}')}$.`],
+ ['Step 4: multiply',String.raw`$$\frac{d}{dx}(y^2)=${O('2y')}\times${I('\\dfrac{dy}{dx}')}=2y\frac{dy}{dx}$$`]]},
+{q:String.raw`<b>Worked example 2.</b> Check the rule with a case you can do another way. Let $y=x^2$. Differentiate $y^2$ both ways.`,s:[
+ ['Step 1: the direct way',String.raw`If $y=x^2$ then $y^2=x^4$, so $\frac{d}{dx}(y^2)=4x^3$.`],
+ ['Step 2: the new rule',String.raw`$\frac{d}{dx}(y^2)=2y\frac{dy}{dx}$. Here $y=x^2$ and $\frac{dy}{dx}=2x$.`],
+ ['Step 3: substitute',String.raw`$2y\frac{dy}{dx}=2(x^2)(2x)=4x^3$.`],
+ ['Step 4: compare',String.raw`Both ways give $4x^3$. ✓ The factor $\frac{dy}{dx}$ is really needed.`]]},
+{q:String.raw`<b>Worked example 3.</b> Differentiate $3y^2$ and $y^3$ with respect to $x$.`,s:[
+ ['Step 1: $3y^2$, outside',String.raw`Keep the 3 and differentiate $y^2$ as normal: $3\times${O('2y')}=${O('6y')}$.`],
+ ['Step 2: $3y^2$, times $\\frac{dy}{dx}$',String.raw`$\frac{d}{dx}(3y^2)=${O('6y')}${I('\\dfrac{dy}{dx}')}$.`],
+ ['Step 3: $y^3$, outside',String.raw`$y^3$ differentiates as normal to $${O('3y^2')}$.`],
+ ['Step 4: $y^3$, times $\\frac{dy}{dx}$',String.raw`$\frac{d}{dx}(y^3)=${O('3y^2')}${I('\\dfrac{dy}{dx}')}$.`]]}],
+prodrule:[
+{q:String.raw`<b>Worked example 1.</b> Differentiate $2xy$ with respect to $x$.`,s:[
+ ['Step 1: remind yourself of the rule',String.raw`Product rule: if $y=uv$ then $\frac{d}{dx}(uv)=${O('u')}${I("v'")}+${I('v')}${O("u'")}$.`],
+ ['Step 2: pick $u$ and $v$',String.raw`$${O('u')}=2x$ and $${I('v')}=y$.`],
+ ['Step 3: differentiate each',String.raw`$${O("u'")}=2$. $${I("v'")}=\dfrac{dy}{dx}$ (because $v=y$, and the derivative of $y$ is $\frac{dy}{dx}$).`],
+ ['Step 4: put into $uv\'+vu\'$',String.raw`$${O('u')}${I("v'")}+${I('v')}${O("u'")}=${O('2x')}\cdot${I('\\dfrac{dy}{dx}')}+${I('y')}\cdot${O('2')}$`],
+ ['Step 5: tidy up',String.raw`$\dfrac{d}{dx}(2xy)=2x\dfrac{dy}{dx}+2y$.`]]},
+{q:String.raw`<b>Worked example 2.</b> Differentiate $x^2y$ with respect to $x$.`,s:[
+ ['Step 1: the product rule',String.raw`$\frac{d}{dx}(uv)=${O('u')}${I("v'")}+${I('v')}${O("u'")}$.`],
+ ['Step 2: fill in the box',String.raw`$${O('u')}=x^2$, $${O("u'")}=2x$, $${I('v')}=y$, $${I("v'")}=\dfrac{dy}{dx}$.`],
+ ['Step 3: substitute',String.raw`$${O('x^2')}\cdot${I('\\dfrac{dy}{dx}')}+${I('y')}\cdot${O('2x')}$`],
+ ['Step 4: tidy up',String.raw`$\dfrac{d}{dx}(x^2y)=x^2\dfrac{dy}{dx}+2xy$.`]]}],
+collect:[
+{q:String.raw`<b>Worked example 1.</b> Find $\frac{dy}{dx}$ for the circle $x^2+y^2=25$.`,s:[
+ ['Step 1: differentiate $x^2$',String.raw`$\frac{d}{dx}(x^2)=2x$.`],
+ ['Step 2: differentiate $y^2$',String.raw`A $y$ term: differentiate as normal, then multiply by $\frac{dy}{dx}$. So $\frac{d}{dx}(y^2)=2y\frac{dy}{dx}$.`],
+ ['Step 3: differentiate 25',String.raw`A number on its own: $\frac{d}{dx}(25)=0$.`],
+ ['Step 4: write the whole equation',String.raw`$2x+2y\dfrac{dy}{dx}=0$.`],
+ ['Step 5: collect the $\\frac{dy}{dx}$ term',String.raw`Move the $2x$ to the right: $2y\dfrac{dy}{dx}=-2x$.`],
+ ['Step 6: divide',String.raw`Divide both sides by $2y$: $\dfrac{dy}{dx}=-\dfrac{2x}{2y}=-\dfrac{x}{y}$.`]]},
+{q:String.raw`<b>Worked example 2.</b> Find $\frac{dy}{dx}$ for $x^2+3xy+y^2=11$.`,s:[
+ ['Step 1: $x^2$',String.raw`$\frac{d}{dx}(x^2)=2x$.`],
+ ['Step 2: $3xy$ needs the product rule',String.raw`Reminder: $\frac{d}{dx}(uv)=${O('u')}${I("v'")}+${I('v')}${O("u'")}$. Here $${O('u')}=3x$, $${O("u'")}=3$, $${I('v')}=y$, $${I("v'")}=\frac{dy}{dx}$. So $\frac{d}{dx}(3xy)=${O('3x')}${I('\\frac{dy}{dx}')}+${I('y')}\cdot${O('3')}=3x\frac{dy}{dx}+3y$.`],
+ ['Step 3: $y^2$ is a $y$ term',String.raw`$\frac{d}{dx}(y^2)=2y\frac{dy}{dx}$.`],
+ ['Step 4: 11',String.raw`$\frac{d}{dx}(11)=0$.`],
+ ['Step 5: write the whole equation',String.raw`$2x+3x\dfrac{dy}{dx}+3y+2y\dfrac{dy}{dx}=0$.`],
+ ['Step 6: collect the $\\frac{dy}{dx}$ terms',String.raw`$3x\dfrac{dy}{dx}+2y\dfrac{dy}{dx}=-2x-3y$.`],
+ ['Step 7: factorise',String.raw`$\dfrac{dy}{dx}(3x+2y)=-2x-3y$.`],
+ ['Step 8: divide',String.raw`$\dfrac{dy}{dx}=-\dfrac{2x+3y}{3x+2y}$.`]]}],
+tan:[
+{q:String.raw`<b>Worked example.</b> Find the tangent and the normal to $x^2+y^2=25$ at the point $(3,4)$. Give the normal as $ax+by+c=0$ with whole numbers.`,s:[
+ ['Step 1: differentiate',String.raw`From B4: $\frac{dy}{dx}=-\frac{x}{y}$.`],
+ ['Step 2: gradient of the tangent',String.raw`Put $x=3$ and $y=4$ in: $m=-\dfrac{3}{4}$.`],
+ ['Step 3: gradient of the normal',String.raw`Flip the fraction and change the sign. $-\dfrac34$ becomes $\dfrac43$.`],
+ ['Step 4: use $y-y_1=m(x-x_1)$',String.raw`With the point $(3,4)$ and gradient $\frac43$: $y-4=\dfrac43(x-3)$.`],
+ ['Step 5: clear the fraction',String.raw`Multiply both sides by 3: $3(y-4)=4(x-3)$.`],
+ ['Step 6: expand',String.raw`$3y-12=4x-12$.`],
+ ['Step 7: put everything on one side',String.raw`$0=4x-3y$, so the normal is $4x-3y=0$. It goes through the origin, the centre of the circle, as every normal to a circle does.`]]}]};
+
+$('#cards').innerHTML=TH.map((t,i)=>`<details class="bg-white rounded-lg border border-slate-200" data-w="${t[0]}" ${i==0?'open':''}><summary class="ui flex items-center gap-3 p-4 font-semibold text-indigo-950"><span class="chev text-indigo-500"></span>${t[1]}</summary>
+<div class="px-5 pb-5 text-[15px] leading-relaxed"><div class="body">${t[2]}</div>
+${W[t[0]]?`<div class="mt-4 pt-4 border-t border-slate-200">${wb(t[0],t[3])}</div>`:''}${TEX[t[0]]?`<div class="mt-5 pt-4 border-t border-slate-200"><h3 class="ui font-semibold text-indigo-950 mb-3">Worked example${TEX[t[0]].length>1?'s':''}</h3>${TEX[t[0]].map((e,i)=>`<div class="mb-5" data-ex-host="${t[0]}-${i}"><div class="bg-slate-50 border border-slate-200 rounded p-3 mb-3">${e.q}</div><div class="stepper"></div></div>`).join('')}</div>`:''}</div></details>`).join('');
+$$('[data-ex-host]').forEach(h=>{const [w,i]=h.dataset.exHost.split('-');stepper(h.querySelector('.stepper'),TEX[w][+i].s)});
+function drawAll(root){root.querySelectorAll('[data-wid]').forEach(b=>{if(b.offsetParent!==null)W[b.dataset.wid].draw()})}
+$$('#cards [data-wid]').forEach(b=>{const w=b.dataset.wid;b.querySelectorAll('.ctl').forEach(e=>e.addEventListener('input',()=>W[w].draw()))});
+$$('#cards [data-pred]').forEach(initPred);
+$$('#cards details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)drawAll(d)}));
+
+
+
+/* ---------- worked examples ---------- */
+const Q10=stage(12,2.3,15,3.7),f2=n=>N(r2(n));
+const implY=x=>{const d=x*x-3*x*x*x+141;return d<0?NaN:(-x+Math.sqrt(d))/3};
+const implFig=(extra)=>svgGraph({x0:-6,x1:2,y0:2.02,y1:7.98,st:1,w:460,h:358,label:'The curve x cubed plus 2xy plus 3y squared equals 47 with the point P at (-2, 5), its tangent and its normal',curves:[{f:implY},{f:x=>{const d=x*x-3*x*x*x+141;return d<0?NaN:(-x-Math.sqrt(d))/3}}],lines:[{x1:-5,y1:5+(-11/13)*(-3),x2:1,y2:5+(-11/13)*3,c:'#ea580c',w:2.2},{x1:-3.8,y1:5+(13/11)*(-1.8),x2:-.2,y2:5+(13/11)*1.8,c:'currentColor',d:1,w:1.8}],pts:(()=>{const a=[-2,5];a.l='P(−2, 5)';a.dx=8;a.dy=-10;return[a]})()});
+/* ===== PART SWITCHER FOR LEARN IT ===== */
+(function(){const PA=['rad','ang','tri','plan','errA'],bar=document.createElement('div'),ban=document.createElement('div'),host=$('#cards');
+ bar.className='ui grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3';
+ bar.innerHTML=`<button type="button" data-part="A" class="part-btn rounded-lg border border-indigo-300 px-4 py-3 text-left text-sm font-semibold"><span class="block text-xs font-normal opacity-80">Part A · Exam question 10</span>Radians: arc length, sectors and the stage plan</button><button type="button" data-part="B" class="part-btn rounded-lg border border-indigo-300 px-4 py-3 text-left text-sm font-semibold"><span class="block text-xs font-normal opacity-80">Part B · Exam question 9</span>Implicit differentiation, tangent and normal</button>`;
+ ban.className='ui bg-slate-50 border border-slate-200 rounded-lg p-3 text-sm mb-3 leading-relaxed';
+ host.parentNode.insertBefore(bar,host);host.parentNode.insertBefore(ban,host);
+ const info={A:'<b>Part A covers question 10 (the stage).</b> You will learn: the arc length and sector area formulae (A1), angles on a straight line and congruent shapes (A2), the triangle area formula (A3), and how to split the plan into shapes (A4). Then try the worked examples in the next tab.',B:'<b>Part B covers question 9 (the curve).</b> You will learn: what implicit differentiation is (B1), why $y$ terms get a $\\frac{dy}{dx}$ (B2), the product rule for $xy$ terms (B3), how to rearrange for $\\frac{dy}{dx}$ (B4), and tangents and normals (B5).'};
+ function show(p){bar.querySelectorAll('.part-btn').forEach(b=>{const on=b.dataset.part===p;b.classList.toggle('bg-indigo-900',on);b.classList.toggle('text-white',on);b.classList.toggle('bg-white',!on)});
+  ban.innerHTML=info[p];ty(ban);let first=true;
+  $$('#cards details').forEach(d=>{const g=PA.includes(d.dataset.w)?'A':'B';d.classList.toggle('hidden',g!==p);if(g===p){d.open=first;first=false}else d.open=false})}
+ bar.addEventListener('click',e=>{const b=e.target.closest('.part-btn');if(b)show(b.dataset.part)});show('A')})();
+const cr=s=>O(s),ct=s=>I(s);
+const EX=[
+{t:'Example 1 · Exam question 10: the stage',m:10,q:String.raw`${fig1()}Figure 1 shows the plan view of a stage.<br>The plan view shows two congruent triangles $ABO$ and $GFO$ joined to a sector $OCDEO$ of a circle, centre $O$, where<br>• angle $COE=2.3$ radians<br>• arc length $CDE=27.6$ m<br>• $AOG$ is a straight line of length 15 m<br>(a) Show that $OC=12$ m. [2 marks]<br>(b) Show that the size of angle $AOB$ is 0.421 radians correct to 3 decimal places. [2 marks]<br>Given that the total length of the front of the stage, $BCDEF$, is 35 m,<br>(c) find the total area of the stage, giving your answer to the nearest square metre. [6 marks]`,
+ s:[
+ ['Part (a) hint',String.raw`$CDE$ is an <b>arc</b> of a circle with centre $O$. Which formula links arc length, radius and angle? Use it, with the angle in radians.`],
+ ['(a) Step 1: choose the formula',String.raw`Arc length: $$s=${cr('r')}\,${ct('\\theta')}$$ The radius of the circle is $OC$, so $${cr('r')}=OC$.`],
+ ['(a) Step 2: read the numbers',String.raw`Arc length $s=27.6$ m (given). Angle $${ct('\\theta')}=${ct('2.3')}$ radians (angle $COE$).`],
+ ['(a) Step 3: put the numbers into the formula',String.raw`$$27.6=${cr('OC')}\times${ct('2.3')}$$ (M1)`],
+ ['(a) Step 4: rearrange for $OC$',String.raw`Divide both sides by ${'$'}${ct('2.3')}$: $$OC=\frac{27.6}{2.3}=12$$ So $OC=12$ m, as we were asked to show. ✓ (A1)`],
+ ['Part (b) hint',String.raw`$AOG$ is a straight line. The angles at $O$ on the stage side are $AOB$, $COE$ and $GOF$. What do angles on a straight line add up to?`],
+ ['(b) Step 1: use the fact',String.raw`Angles on a straight line add up to $\pi$: $$\angle AOB+\angle COE+\angle GOF=\pi$$`],
+ ['(b) Step 2: put in what we know',String.raw`$\angle COE=2.3$. The triangles are congruent, so $\angle GOF=\angle AOB$. Call this angle $\alpha$: $$\alpha+2.3+\alpha=\pi$$ (M1)`],
+ ['(b) Step 3: solve',String.raw`$2\alpha=\pi-2.3$, so $\alpha=\dfrac{\pi-2.3}{2}$.`],
+ ['(b) Step 4: calculate (radian mode)',String.raw`$\pi-2.3=0.84159\ldots$, and half of that is $0.42079\ldots$`],
+ ['(b) Step 5: round',String.raw`To 3 decimal places, $\angle AOB=0.421$ radians, as required. ✓ (A1)`],
+ ['Part (c) plan',String.raw`Total area $=2\times$ (triangle $ABO$) $+$ (sector $OCDEO$). For the triangle we need $AO$, $OB$ and $\angle AOB$ (known, from part (b)). First find the missing lengths.`],
+ ['(c) Step 1: the front length',String.raw`The front of the stage is $BCDEF=BC+\text{arc }CDE+EF$. So $$35=BC+27.6+EF$$`],
+ ['(c) Step 2: use $BC=EF$',String.raw`The triangles are congruent, so $BC=EF$. Then $35=27.6+2\,BC$, which gives $2\,BC=7.4$ and $BC=3.7$ m. (M1)`],
+ ['(c) Step 3: find $OB$',String.raw`$B$, $C$ and $O$ lie on one straight line, so $OB=OC+CB=12+3.7=15.7$ m.`],
+ ['(c) Step 4: find $AO$',String.raw`$AOG$ is 15 m and the triangles are congruent, so $AO=GO=\dfrac{15}{2}=7.5$ m. (B1)${fig1({fill:1,ex:(P,stx2)=>stx2(P.B[0]-12,P.B[1]-14,'OB = 15.7',{c:'#4338ca',b:1,s:13,a:'end'})+stx2(P.A[0],P.A[1]+36,'AO = 7.5',{c:'#4338ca',b:1,s:13,a:'middle'})})}`],
+ ['(c) Step 5: choose the triangle formula',String.raw`Two sides and the angle between them: $$\text{Area}=\frac12\,${cr('a')}\,${cr('b')}\,\sin ${ct('C')}$$ Here $${cr('a')}=AO$, $${cr('b')}=OB$ and $${ct('C')}=\angle AOB$, which is the angle between them.`],
+ ['(c) Step 6: put the numbers into the formula',String.raw`$$\text{Area of }ABO=\frac12\times${cr('7.5')}\times${cr('15.7')}\times\sin ${ct('0.4208')}$$ (M1)`],
+ ['(c) Step 7: calculate',String.raw`$\frac12\times7.5\times15.7=58.875$, and $\sin0.4208=${r3(Math.sin(Q10.ang))}$, so the triangle has area $${f2(Q10.tri)}$ m$^2$.`],
+ ['(c) Step 8: choose the sector formula',String.raw`$$A=\frac12\,${cr('r')}^2\,${ct('\\theta')}$$`],
+ ['(c) Step 9: numbers and calculation',String.raw`$$A=\frac12\times${cr('12')}^2\times${ct('2.3')}=\frac12\times144\times2.3=${f2(Q10.sec)}$$ m$^2$. (M1)`],
+ ['(c) Step 10: add up',String.raw`Total $=2\times${f2(Q10.tri)}+${f2(Q10.sec)}=${f2(Q10.tot)}$ m$^2$.`],
+ ['(c) Step 11: round as asked',String.raw`To the nearest square metre, the area is <b>${Math.round(Q10.tot)} m$^2$</b>. (A1)`]]},
+{t:'Example 2 · Exam question 9: implicit differentiation',m:7,q:String.raw`In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable.<br>A curve has equation<br>$$x^3+2xy+3y^2=47$$
+(a) Find $\frac{dy}{dx}$ in terms of $x$ and $y$. [4 marks]<br>The point $P(-2,5)$ lies on the curve.<br>(b) Find the equation of the normal to the curve at $P$, giving your answer in the form $ax+by+c=0$, where $a$, $b$ and $c$ are integers to be found. [3 marks]`,
+ s:[
+ ['Part (a) plan',String.raw`Differentiate <b>every term</b> on both sides with respect to $x$, one at a time. Then collect, factorise and divide to get $\frac{dy}{dx}$.`],
+ ['(a) Step 1: the term $x^3$',String.raw`An $x$ term: differentiate as normal. $$\frac{d}{dx}(x^3)=3x^2$$`],
+ ['(a) Step 2: remind yourself of the product rule',String.raw`For $2xy$ ($x$ times $y$) we need the product rule. Reminder: $$\frac{d}{dx}(uv)=${cr('u')}${ct("v'")}+${ct('v')}${cr("u'")}$$ First times the derivative of the second, plus second times the derivative of the first.`],
+ ['(a) Step 3: fill in $u$, $v$, $u\'$, $v\'$ for $2xy$',String.raw`$${cr('u')}=2x$ and $${ct('v')}=y$. Differentiate each: $${cr("u'")}=2$ and $${ct("v'")}=\dfrac{dy}{dx}$ (the derivative of $y$ with respect to $x$).`],
+ ['(a) Step 4: put them into the rule',String.raw`$$\frac{d}{dx}(2xy)=${cr('2x')}\cdot${ct('\\dfrac{dy}{dx}')}+${ct('y')}\cdot${cr('2')}=2x\frac{dy}{dx}+2y$$ (M1 A1)`],
+ ['(a) Step 5: why the term $3y^2$ gets $\\frac{dy}{dx}$',String.raw`$3y^2$ is a $y$ term. Outside: differentiate the squaring, $3\times2y=${cr('6y')}$. Inside: $y$ has derivative $${ct('\\dfrac{dy}{dx}')}$ with respect to $x$. Multiply: $$\frac{d}{dx}(3y^2)=${cr('6y')}${ct('\\dfrac{dy}{dx}')}$$ (A1)`],
+ ['(a) Step 6: the number 47',String.raw`A number on its own has derivative $0$.`],
+ ['(a) Step 7: write the whole equation',String.raw`Add up the four results: $$3x^2+2x\frac{dy}{dx}+2y+6y\frac{dy}{dx}=0$$`],
+ ['(a) Step 8: collect the $\\frac{dy}{dx}$ terms',String.raw`Keep the two terms with $\frac{dy}{dx}$ on the left and move the rest to the right (change their signs): $$2x\frac{dy}{dx}+6y\frac{dy}{dx}=-3x^2-2y$$`],
+ ['(a) Step 9: factorise',String.raw`Take $\frac{dy}{dx}$ out as a common factor: $$\frac{dy}{dx}(2x+6y)=-3x^2-2y$$`],
+ ['(a) Step 10: divide',String.raw`Divide both sides by $(2x+6y)$: $$\frac{dy}{dx}=-\frac{3x^2+2y}{2x+6y}$$ (A1)`],
+ ['Part (b) plan',String.raw`Find the gradient of the tangent at $P$, turn it into the gradient of the normal, then write the equation of the line and tidy it up.`],
+ ['(b) Step 1: substitute $P(-2,5)$ into the numerator',String.raw`$x=-2$ and $y=5$: $3x^2+2y=3(-2)^2+2(5)=3(4)+10=12+10=22$.`],
+ ['(b) Step 2: substitute into the denominator',String.raw`$2x+6y=2(-2)+6(5)=-4+30=26$.`],
+ ['(b) Step 3: gradient of the tangent',String.raw`$m=-\dfrac{22}{26}=-\dfrac{11}{13}$. (M1)`],
+ ['(b) Step 4: gradient of the normal',String.raw`The normal is at right angles to the tangent. Flip the fraction and change the sign: $-\dfrac{11}{13}\to\dfrac{13}{11}$.`],
+ ['(b) Step 5: write the equation',String.raw`Use $y-y_1=m(x-x_1)$ with $(x_1,y_1)=(-2,5)$ and $m=\frac{13}{11}$: $$y-5=\frac{13}{11}(x+2)$$`],
+ ['(b) Step 6: clear the fraction',String.raw`Multiply both sides by 11: $$11(y-5)=13(x+2)$$`],
+ ['(b) Step 7: expand and tidy up',String.raw`$11y-55=13x+26$. Move everything to one side: $0=13x-11y+81$. So the normal is <b>$13x-11y+81=0$</b>. (M1 A1)`],
+ ['Check',String.raw`Put $P(-2,5)$ in: $13(-2)-11(5)+81=-26-55+81=0$. ✓ In the graph, the orange line is the tangent and the dashed line is the normal.${implFig()}`]]}];
+
+function stepper(host,steps){host.innerHTML=`<div class="steps space-y-2"></div><div class="ui flex gap-2 mt-3"><button class="next rounded-md bg-indigo-900 text-white px-4 py-2 text-sm">Show next step</button><button class="reset rounded-md border border-slate-300 px-4 py-2 text-sm">Start again</button></div>`;
+ let n=0;const box=host.querySelector('.steps'),btn=host.querySelector('.next');
+ btn.onclick=()=>{if(n>=steps.length)return;const st=steps[n++],h=st[0].startsWith('Hint'),el=document.createElement('div');
+  el.className='rounded border p-3 leading-relaxed '+(h?'bg-amber-50 border-amber-200':'bg-indigo-50 border-indigo-200');
+  el.innerHTML=`<div class="ui text-xs font-semibold ${h?'text-amber-800':'text-indigo-900'} mb-1">${st[0]}</div>${st[1]}`;
+  box.appendChild(el);if(st[2]){const cv=document.createElement('canvas');cv.className='mt-3';cv.setAttribute('role','img');cv.setAttribute('aria-label','Graph for this step: '+st[0]);el.appendChild(cv);ty(el);st[2](cv)}else ty(el);
+  if(n>=steps.length){btn.disabled=true;btn.classList.add('opacity-40')}};
+ host.querySelector('.reset').onclick=()=>{n=0;box.innerHTML='';btn.disabled=false;btn.classList.remove('opacity-40')}}
+$('#examples').insertAdjacentHTML('beforeend',EX.map((e,i)=>`<details class="bg-white rounded-lg border border-slate-200" data-ex="${i}"><summary class="ui flex items-center gap-3 p-4 font-semibold text-indigo-950"><span class="chev text-indigo-500"></span>${e.t}<span class="ml-auto text-xs font-normal text-slate-500">${e.m} marks</span></summary>
+<div class="px-5 pb-5"><div class="bg-slate-50 border border-slate-200 rounded p-3 mb-3 leading-relaxed">${e.q}</div><div class="stepper"></div></div></details>`).join(''));
+$$('#examples details').forEach(d=>stepper(d.querySelector('.stepper'),EX[+d.dataset.ex].s));
+
+
+
+const GEN={t1:[],t2:[],t3:[],exam:[]};
+// ---- Fundamental ----
+GEN.t1.push(()=>{const r=pick([4,5,6,8,10,12]),th=pick([.5,.8,1.2,1.5,2,2.3]),s=r2(r*th);
+ return{tp:'sector',q:String.raw`A sector has radius ${r} m and angle ${th} radians. Find the arc length, in metres.`,ans:[s],at:String(s),diag:u=>cl(u[0],.5*r*r*th)?'That is the <b>area</b> formula. Arc length is $r\\theta$.':null,
+ steps:[String.raw`Arc length $s=r\theta$, with $\theta$ in radians.`,String.raw`$s=${r}\times${th}=${s}$ m.`]}});
+GEN.t1.push(()=>{const r=pick([4,5,6,8,10]),th=pick([.5,.8,1.2,1.5,2.4]),A=r2(.5*r*r*th);
+ return{tp:'sector',q:String.raw`A sector has radius ${r} cm and angle ${th} radians. Find its area, in cm$^2$.`,ans:[A],at:String(A),diag:u=>cl(u[0],r*th)?'That is the <b>arc length</b>. Area is $\\frac12r^2\\theta$.':null,
+ steps:[String.raw`Area $A=\frac12r^2\theta$.`,String.raw`$A=\frac12\times${r*r}\times${th}=${A}$ cm$^2$.`]}});
+GEN.t1.push(()=>{const r=pick([5,6,8,10,12]),th=pick([.5,.8,1.2,1.5,2.5]),s=r2(r*th);
+ return{tp:'sector',q:String.raw`The arc of a sector has length ${s} m and the angle at the centre is ${th} radians. Find the radius, in metres.`,ans:[r],at:String(r),
+ steps:[String.raw`Use $s=r\theta$ and rearrange: $r=\frac{s}{\theta}$.`,String.raw`$r=\frac{${s}}{${th}}=${r}$ m.`]}});
+GEN.t1.push(()=>{const th=pick([2,2.1,2.3,2.5,2.6]),a=r3((PI-th)/2);
+ return{tp:'angles',q:String.raw`$AOG$ is a straight line. A sector with angle ${th} radians sits on it, with two equal angles either side, as in the stage plan. Find one of the equal angles, to 3 decimal places.`,ans:[a],at:String(a),diag:u=>cl(u[0],PI-th)?'You forgot to halve. There are <b>two</b> equal angles.':null,
+ steps:[String.raw`Angles on a straight line add to $\pi$: $2\alpha+${th}=\pi$.`,String.raw`$\alpha=\frac{\pi-${th}}{2}=${a}$.`]}});
+// ---- Intermediate ----
+GEN.t2.push(()=>{const a=pick([1,2,3,4]),px=pick([1,2,3,-1,-2]),py=pick([1,2,3]),c=px*px+a*py*py,m=-px/(a*py);
+ return{tp:'implicit',q:String.raw`A curve has equation $x^2${a===1?'+y^2':`+${a}y^2`}=${c}$. The point $(${px},${py})$ is on the curve. Find the gradient of the curve there. (Fractions such as -3/4 are fine.)`,ans:[m],at:F(m),
+ diag:u=>cl(u[0],-1/m)?'That is the <b>normal</b> gradient. The question asks for the tangent.':null,
+ steps:[String.raw`Differentiate: $2x+${a===1?'2y':`${2*a}y`}\frac{dy}{dx}=0$, so $\frac{dy}{dx}=-\frac{x}{${a===1?'':a}y}$.`,String.raw`At $(${px},${py})$: $-\frac{${px}}{${a*py}}=${F(m)}$.`]}});
+GEN.t2.push(()=>{const A=pick([2,3,4]),B=pick([1,2,3]);
+ const op=[[String.raw`$\frac{dy}{dx}=-\frac{3x^2+${A}y}{${A}x+${2*B}y}$`,null],[String.raw`$\frac{dy}{dx}=-\frac{3x^2}{${A}+${2*B}y}$`,'You did not use the product rule on the $xy$ term. It gives $'+A+'x\\frac{dy}{dx}+'+A+'y$.'],[String.raw`$\frac{dy}{dx}=-\frac{3x^2+${A}y+${2*B}y}{${A}x}$`,'The $y^2$ term needs a factor of $\\frac{dy}{dx}$ (chain rule). It gives $'+(2*B)+'y\\frac{dy}{dx}$.'],[String.raw`$\frac{dy}{dx}=\frac{3x^2+${A}y}{${A}x+${2*B}y}$`,'There is a sign error. You move the $x$ terms to the other side, so the answer has a minus sign.']],ch=shuffle([0,1,2,3]);
+ return{tp:'implicit',q:String.raw`A curve has equation $x^3+${A}xy+${B}y^2=c$. Which is $\frac{dy}{dx}$ in terms of $x$ and $y$?`,mc:ch.map(i=>op[i][0]),ci:ch.indexOf(0),mcwhy:ch.map(i=>op[i][1]),at:String.raw`-\frac{3x^2+${A}y}{${A}x+${2*B}y}`,
+ steps:[String.raw`Differentiate each term: $3x^2+${A}\left(x\frac{dy}{dx}+y\right)+${2*B}y\frac{dy}{dx}=0$.`,String.raw`Collect: $\frac{dy}{dx}(${A}x+${2*B}y)=-(3x^2+${A}y)$, so $\frac{dy}{dx}=-\frac{3x^2+${A}y}{${A}x+${2*B}y}$.`]}});
+GEN.t2.push(()=>{const m=pick([[2,'2'],[-3,'-3'],[.5,'\\frac12'],[-2/3,'-\\frac23'],[.75,'\\frac34'],[-2.5,'-\\frac52']]),n=-1/m[0];
+ return{tp:'normal',q:String.raw`The tangent to a curve at a point has gradient $${m[1]}$. Find the gradient of the normal at that point. (Fractions such as -1/2 are fine.)`,ans:[n],at:F(n),diag:u=>cl(u[0],-m[0])?'You only changed the sign. Flip the fraction <b>and</b> change the sign.':(cl(u[0],1/m[0])?'You flipped it but did not change the sign.':null),
+ steps:[String.raw`Normal gradient $=-\frac{1}{m}$.`,String.raw`$-\frac{1}{${m[1]}}=${F(n)}$.`]}});
+// ---- Exam mastery ----
+GEN.t3.push(()=>{const [r,th]=pick([[12,2.3],[10,2.4],[8,2.5],[15,2.2],[14,2]]),ag=pick([14,15,16]),bc=pick([3,3.5,4]),g=stage(r,th,ag,bc);if(Math.abs(g.tot%1-.5)<.03)return GEN.t3[0]();
+ return{tp:'stage',q:String.raw`${fig1({arc:r2(g.arc)+'m',ang:th+' rad',ag:ag+'m'})}The plan view of a stage has two congruent triangles $ABO$ and $GFO$ joined to a sector $OCDEO$ of a circle, centre $O$. Angle $COE=${th}$ radians, arc length $CDE=${r2(g.arc)}$ m and $AOG$ is a straight line of length ${ag} m. The total length of the front of the stage, $BCDEF$, is ${r2(g.T)} m.`,parts:[
+ {lab:'(a)',txt:'Find the length $BC$, in metres.',marks:2,ans:[bc],at:String(bc),ms:[{c:'M1',d:`$BC+EF=${r2(g.T)}-${r2(g.arc)}$.`},{c:'A1',d:`$BC=${bc}$.`,auto:1}]},
+ {lab:'(b)',txt:'Find the total area of the stage, to the nearest square metre.',marks:5,ans:[Math.round(g.tot)],at:String(Math.round(g.tot)),dg:u=>cl(u[0],g.sec)?'That is only the sector. Add the two triangles.':null,ms:[{c:'M1',d:`$OC=${r}$, so $OB=${r}+${bc}=${r2(g.ob)}$.`},{c:'M1',d:`Angle $AOB=\\frac{\\pi-${th}}{2}$.`},{c:'M1',d:`Triangle $=\\frac12\\times${ag/2}\\times${r2(g.ob)}\\sin(AOB)=${f2(g.tri)}$.`},{c:'M1',d:`Sector $=\\frac12\\times${r*r}\\times${th}=${f2(g.sec)}$.`},{c:'A1',d:`Total $=${f2(g.tot)}\\approx${Math.round(g.tot)}$.`,auto:1}]}],
+ steps:[String.raw`<b>(a)</b> $BC+EF=${r2(g.T)}-${r2(g.arc)}=${r2(2*bc)}$, and $BC=EF$, so $BC=${bc}$ m.`,String.raw`<b>(b)</b> $r=\frac{${r2(g.arc)}}{${th}}=${r}$ m, so $OB=${r}+${bc}=${r2(g.ob)}$ m. $AO=${ag/2}$ m. Angle $AOB=\frac{\pi-${th}}{2}=${r3(g.ang)}$.`,String.raw`Triangle $=\frac12\times${ag/2}\times${r2(g.ob)}\times\sin${r3(g.ang)}=${f2(g.tri)}$. Sector $=\frac12\times${r*r}\times${th}=${f2(g.sec)}$. Total $=2\times${f2(g.tri)}+${f2(g.sec)}=${f2(g.tot)}$, which is ${Math.round(g.tot)} m$^2$.`]}});
+GEN.t3.push(()=>{const A=pick([1,2,3]),B=pick([1,2,3]);let px,py,N1,D1;for(let t=0;t<200;t++){px=pick([-3,-2,-1,1,2,3]);py=pick([-3,-2,-1,1,2,3]);N1=3*px*px+A*py;D1=A*px+2*B*py;if(N1!==0&&D1!==0)break}
+ const c=px*px*px+A*px*py+B*py*py,gc=(a,b)=>b?gc(b,a%b):Math.abs(a);let a0=D1,b0=-N1,c0=N1*py-D1*px;const g=gc(gc(a0,b0),c0);a0/=g;b0/=g;c0/=g;if(a0<0){a0=-a0;b0=-b0;c0=-c0}
+ const m=-N1/D1;
+ return{tp:'normal',q:String.raw`A curve has equation $x^3+${A===1?'':A}xy+${B===1?'':B}y^2=${c}$. The point $P(${px},${py})$ lies on the curve.`,parts:[
+ {lab:'(a)',txt:'Find the gradient of the tangent at $P$. (Fractions such as -3/4 are fine.)',marks:4,ans:[m],at:F(m),ms:[{c:'M1',d:'Differentiates implicitly.'},{c:'A1',d:`$\\frac{dy}{dx}=-\\frac{3x^2+${A}y}{${A}x+${2*B}y}$.`},{c:'M1',d:'Substitutes $P$.'},{c:'A1',d:`$m=${F(m)}$.`,auto:1}]},
+ {lab:'(b)',txt:'The normal at $P$ is $ax+by+c=0$, with whole numbers, no common factor and $a>0$. Find $a$.',marks:1,ans:[a0],at:String(a0),ms:[{c:'B1',d:`$a=${a0}$.`,auto:1}]},
+ {lab:'(c)',txt:'Find $b$.',marks:1,ans:[b0],at:String(b0),ms:[{c:'B1',d:`$b=${b0}$.`,auto:1}]},
+ {lab:'(d)',txt:'Find $c$.',marks:1,ans:[c0],at:String(c0),ms:[{c:'B1',d:`$c=${c0}$.`,auto:1}]}],
+ steps:[String.raw`<b>(a)</b> $3x^2+${A}\left(x\frac{dy}{dx}+y\right)+${2*B}y\frac{dy}{dx}=0$, so $\frac{dy}{dx}=-\frac{3x^2+${A}y}{${A}x+${2*B}y}$. At $P$: $-\frac{${N1}}{${D1}}=${F(m)}$.`,String.raw`<b>(b), (c), (d)</b> The normal gradient is $\frac{${D1}}{${N1}}$. $${N1}(y-${py})=${D1}(x-${px})$, which gives $${a0}x${sg(b0)}y${sg(c0)}=0$.`]}});
+// ---- Exam style ----
+GEN.exam.push(()=>{const [r,th]=pick([[12,2.3],[10,2.4],[8,2.5],[15,2.2],[14,2]]),ag=pick([14,15,16]),bc=pick([3,3.5,4]),g=stage(r,th,ag,bc);if(Math.abs(g.tot%1-.5)<.03)return GEN.exam[0]();
+ return{tp:'stage',q:String.raw`${fig1({arc:r2(g.arc)+'m',ang:th+' rad',ag:ag+'m'})}Figure 1 shows the plan view of a stage. Two congruent triangles $ABO$ and $GFO$ are joined to a sector $OCDEO$ of a circle, centre $O$, where angle $COE=${th}$ radians, arc length $CDE=${r2(g.arc)}$ m and $AOG$ is a straight line of length ${ag} m.`,parts:[
+ {lab:'(a)',txt:'Find $OC$, in metres.',marks:2,ans:[r],at:String(r),ms:[{c:'M1',d:`$${r2(g.arc)}=OC\\times${th}$.`},{c:'A1',d:`$OC=${r}$.`,auto:1}]},
+ {lab:'(b)',txt:'Find the size of angle $AOB$, in radians, to 3 decimal places.',marks:2,ans:[r3(g.ang)],at:String(r3(g.ang)),dg:u=>cl(u[0],PI-th)?'You forgot to halve. There are two equal angles.':null,ms:[{c:'M1',d:`$2\\angle AOB+${th}=\\pi$.`},{c:'A1',d:`$\\angle AOB=${r3(g.ang)}$.`,auto:1}]},
+ {lab:'(c)',txt:`The total length of the front of the stage, $BCDEF$, is ${r2(g.T)} m. Find the total area of the stage, to the nearest square metre.`,marks:6,ans:[Math.round(g.tot)],at:String(Math.round(g.tot)),dg:u=>cl(u[0],g.sec)?'That is only the sector. Add the two triangles.':null,ms:[{c:'M1',d:`$BC=\\frac{${r2(g.T)}-${r2(g.arc)}}{2}=${bc}$.`},{c:'M1',d:`$OB=${r}+${bc}=${r2(g.ob)}$.`},{c:'M1',d:`$AO=${ag/2}$.`},{c:'M1',d:`Triangle $=\\frac12\\times${ag/2}\\times${r2(g.ob)}\\times\\sin${r3(g.ang)}=${f2(g.tri)}$.`},{c:'M1',d:`Sector $=${f2(g.sec)}$.`},{c:'A1',d:`Total $=${Math.round(g.tot)}$.`,auto:1}]}],
+ steps:[String.raw`<b>(a)</b> $${r2(g.arc)}=r\times${th}$, so $r=${r}$ m.`,String.raw`<b>(b)</b> $\angle AOB=\frac{\pi-${th}}{2}=${r3(g.ang)}$.`,String.raw`<b>(c)</b> $BC=\frac{${r2(g.T)}-${r2(g.arc)}}{2}=${bc}$, $OB=${r2(g.ob)}$, $AO=${ag/2}$. Total $=2\times${f2(g.tri)}+${f2(g.sec)}=${f2(g.tot)}\approx${Math.round(g.tot)}$ m$^2$.`]}});
+GEN.exam.push(()=>{const A=pick([2,3]),B=pick([1,2,3]);let px,py,N1,D1;for(let t=0;t<200;t++){px=pick([-3,-2,-1,1,2,3]);py=pick([1,2,3,4,5]);N1=3*px*px+A*py;D1=A*px+2*B*py;if(N1!==0&&D1!==0)break}
+ const c=px*px*px+A*px*py+B*py*py,gc=(a,b)=>b?gc(b,a%b):Math.abs(a);let a0=D1,b0=-N1,c0=N1*py-D1*px;const g=gc(gc(a0,b0),c0);a0/=g;b0/=g;c0/=g;if(a0<0){a0=-a0;b0=-b0;c0=-c0}const m=-N1/D1;
+ return{tp:'normal',q:String.raw`A curve has equation $x^3+${A}xy+${B===1?'':B}y^2=${c}$. The point $P(${px},${py})$ lies on the curve.`,parts:[
+ {lab:'(a)',txt:'Use implicit differentiation to find the gradient of the curve at $P$. (Fractions such as -3/4 are fine.)',marks:4,ans:[m],at:F(m),ms:[{c:'M1',d:'Differentiates every term.'},{c:'A1',d:'Product rule on $xy$ and $\\frac{dy}{dx}$ on $y^2$.'},{c:'M1',d:'Substitutes $P$.'},{c:'A1',d:`$m=${F(m)}$.`,auto:1}]},
+ {lab:'(b)',txt:'The normal at $P$ is $ax+by+c=0$ with whole numbers, no common factor and $a>0$. Find $a$.',marks:1,ans:[a0],at:String(a0),ms:[{c:'B1',d:`$a=${a0}$.`,auto:1}]},
+ {lab:'(c)',txt:'Find $b$.',marks:1,ans:[b0],at:String(b0),ms:[{c:'B1',d:`$b=${b0}$.`,auto:1}]},
+ {lab:'(d)',txt:'Find $c$.',marks:1,ans:[c0],at:String(c0),ms:[{c:'B1',d:`$c=${c0}$.`,auto:1}]}],
+ steps:[String.raw`<b>(a)</b> $\frac{dy}{dx}=-\frac{3x^2+${A}y}{${A}x+${2*B}y}$. At $P$: $-\frac{${N1}}{${D1}}=${F(m)}$.`,String.raw`<b>(b), (c), (d)</b> Normal gradient $\frac{${D1}}{${N1}}$: $${N1}(y-${py})=${D1}(x-${px})$, so $${a0}x${sg(b0)}y${sg(c0)}=0$.`]}});
+const TOPICS={sector:'Arc length and sector area',angles:'Angles and triangles',stage:'Stage plan (composite area)',implicit:'Implicit differentiation',normal:'Tangents and normals'};
+const TIPS={sector:'Arc length is r theta. Area is half r squared theta. The angle must be in radians.',angles:'Angles on a straight line add up to pi. Congruent shapes have equal angles and sides.',stage:'Split the plan into shapes: two triangles and a sector. Add lengths carefully: OB is OC plus CB.',implicit:'Differentiate every term. Put dy/dx after each y term and use the product rule for xy.',normal:'Normal gradient is minus one over the tangent gradient. Then use y minus y1 equals m times (x minus x1).'};
+const SPOT=[
+()=>({tp:'sector',q:String.raw`The arc $CDE$ of a sector has length 27.6 m and angle 2.3 radians. Find the radius. A student wrote:`,lines:[String.raw`Arc length $=\frac12r^2\theta$.`,String.raw`$27.6=\frac12r^2\times2.3$, so $r^2=24$ and $r=4.9$.`],bad:0,why:String.raw`$\frac12r^2\theta$ is the <b>area</b>. The arc length is $r\theta$.`,fix:String.raw`$27.6=r\times2.3$, so $r=12$ m.`}),
+()=>({tp:'angles',q:String.raw`$AOG$ is a straight line, the sector angle is 2.3 radians and the two outer angles are equal. A student wrote:`,lines:[String.raw`Angles on a straight line add to $\pi$.`,String.raw`$\angle AOB=\pi-2.3=0.842$.`],bad:1,why:String.raw`$\pi-2.3$ is the <b>total</b> of both outer angles. Each one is half of it.`,fix:String.raw`$\angle AOB=\frac{\pi-2.3}{2}=0.421$.`}),
+()=>({tp:'stage',q:String.raw`$OC=12$ m and $BC=3.7$ m, with $B$, $C$, $O$ in a straight line. A student wrote:`,lines:[String.raw`$BC=3.7$, so $OB=3.7$ m.`,String.raw`Area of triangle $ABO=\frac12\times7.5\times3.7\times\sin0.421$.`],bad:0,why:String.raw`$OB$ is the whole line from $O$ to $B$. $OB=OC+CB=12+3.7=15.7$ m.`,fix:String.raw`$OB=15.7$ m.`}),
+()=>({tp:'implicit',q:String.raw`Differentiate $x^3+2xy+3y^2=47$ with respect to $x$. A student wrote:`,lines:[String.raw`$3x^2+2x\frac{dy}{dx}+2y+6y=0$.`],bad:0,why:String.raw`The $3y^2$ term must be $6y\frac{dy}{dx}$. The chain rule gives a factor of $\frac{dy}{dx}$.`,fix:String.raw`$3x^2+2x\frac{dy}{dx}+2y+6y\frac{dy}{dx}=0$.`}),
+()=>({tp:'implicit',q:String.raw`Differentiate $x^3+2xy+3y^2=47$ with respect to $x$. A student wrote:`,lines:[String.raw`$3x^2+2y+6y\frac{dy}{dx}=0$.`],bad:0,why:String.raw`$2xy$ is a product of $x$ and $y$. By the product rule it gives $2x\frac{dy}{dx}+2y$, so the term $2x\frac{dy}{dx}$ is missing.`,fix:String.raw`$3x^2+2x\frac{dy}{dx}+2y+6y\frac{dy}{dx}=0$.`}),
+()=>({tp:'normal',q:String.raw`The tangent at $P$ has gradient $-\frac{11}{13}$. A student wrote:`,lines:[String.raw`Normal gradient $=\frac{11}{13}$.`,String.raw`$y-5=\frac{11}{13}(x+2)$.`],bad:0,why:String.raw`The student only changed the sign. For the normal, flip the fraction <b>and</b> change the sign: $\frac{13}{11}$.`,fix:String.raw`$y-5=\frac{13}{11}(x+2)$, so $13x-11y+81=0$.`})];
+
+/* ---------- topics, saved progress ---------- */
+const SK='fm9ma0-stageimp-v1';let S={sc:0,st:0,best:0,n:0,ok:0,tp:{},sl:{},pr:{n:0,ok:0}};
+try{const j=JSON.parse(localStorage.getItem(SK)||'null');if(j&&typeof j.sc==='number')S=Object.assign(S,j)}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+function stats(){$('#sScore').textContent=S.sc;$('#sStreak').textContent=S.st;$('#sBest').textContent=S.best;$('#sAcc').textContent=S.n?Math.round(100*S.ok/S.n)+'%':'–'}
+function record(tp,right,pts,extra,slip){S.n++;const t=S.tp[tp]||(S.tp[tp]={n:0,ok:0});t.n++;if(right){S.ok++;t.ok++;S.st++;S.best=Math.max(S.best,S.st);S.sc+=pts+(S.st>=3?1:0)}else{S.st=0;S.sc+=extra||0;if(slip){S.sl=S.sl||{};const k=String(slip).replace(/<[^>]+>/g,'').replace(/\$/g,'').slice(0,110);S.sl[k]=(S.sl[k]||0)+1}}save();stats();report()}
+function summary(){const r=Object.entries(S.tp).map(([k,v])=>`${TOPICS[k]||k}: ${v.ok}/${v.n}`).join('; ');return `9MA0 Radians and implicit differentiation practice. Score ${S.sc}, best streak ${S.best}, ${S.n} questions, accuracy ${S.n?Math.round(100*S.ok/S.n):0}%. By topic: ${r||'none yet'}.${S.pr&&S.pr.n?` Predictions ${S.pr.ok}/${S.pr.n}.`:''}`}
+function report(){const e=$('#rep');if(!e)return;const sl=Object.entries(S.sl||{}).sort((a,b)=>b[1]-a[1]).slice(0,3),slipsHTML=(sl.length?`<div class="bg-slate-50 border border-slate-200 rounded p-3"><b>Slips you keep making:</b><ul class="list-disc ml-5 mt-1">${sl.map(x=>`<li>${x[0]} <span class="text-slate-500">(${x[1]}×)</span></li>`).join('')}</ul></div>`:'')+(S.pr&&S.pr.n?`<p class="text-slate-600">Slider predictions: ${S.pr.ok} of ${S.pr.n} correct.</p>`:''),was=e.querySelector('details')&&e.querySelector('details').open,rows=Object.entries(S.tp).filter(([k,v])=>v.n);let weak=null;
+ rows.forEach(([k,v])=>{if(v.n>=2&&(!weak||v.ok/v.n<S.tp[weak].ok/S.tp[weak].n))weak=k});
+ e.innerHTML=`<details class="bg-white rounded-lg border border-slate-200 mt-4" ${was?'open':''}><summary class="p-4 font-semibold text-indigo-950 flex items-center gap-2"><span class="chev text-indigo-500"></span>My progress and weak spots</summary><div class="px-5 pb-5 space-y-2 text-sm">${rows.length?rows.map(([k,v])=>{const pc=Math.round(100*v.ok/v.n);return `<div><div class="flex justify-between"><span>${TOPICS[k]||k}</span><span>${v.ok}/${v.n} (${pc}%)</span></div><div class="h-2 bg-slate-200 rounded"><div class="h-2 rounded ${pc>=70?'bg-emerald-500':pc>=40?'bg-amber-500':'bg-red-500'}" style="width:${pc}%"></div></div></div>`}).join(''):'<p>Answer some questions and your results will appear here.</p>'}${weak?`<p class="bg-amber-50 border border-amber-200 rounded p-3"><b>Revise next: ${TOPICS[weak]}.</b> ${TIPS[weak]}</p>`:''}${slipsHTML}<div class="flex flex-wrap gap-2 pt-2"><button id="cp" class="rounded-md bg-indigo-900 text-white px-4 py-2">Copy summary to share</button><button id="rs" class="rounded-md border border-slate-300 px-4 py-2">Reset progress</button></div><textarea id="sm" readonly aria-label="Progress summary" class="hidden w-full border border-slate-300 rounded p-2 text-xs" rows="3"></textarea></div></details>`;
+ $('#cp').onclick=async()=>{const t=$('#sm');t.value=summary();t.classList.remove('hidden');t.select();try{await navigator.clipboard.writeText(t.value);$('#cp').textContent='Copied!'}catch(x){}};
+ $('#rs').onclick=()=>{if(confirm('Reset all saved progress?')){S={sc:0,st:0,best:0,n:0,ok:0,tp:{},sl:{},pr:{n:0,ok:0}};save();stats();report()}}}
+
+/* ---------- checking answers ---------- */
+function parseExpr(str){let t=str.toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/\^/g,'**').replace(/√/g,'sqrt');
+ t=t.replace(/sqrt/g,'S').replace(/sin/g,'I').replace(/cos/g,'C').replace(/tan/g,'T').replace(/ln/g,'L').replace(/exp/g,'P').replace(/e/g,'E');
+ if(!t||!/^[0-9x+\-*\/().SICTLPE]*$/.test(t))return null;
+ t=t.replace(/(\d|\)|x|E)(?=x|\(|S|I|C|T|L|P|E)/g,'$1*').replace(/\)(?=\d)/g,')*').replace(/[SICTLPE]/g,c=>({S:'Math.sqrt',I:'Math.sin',C:'Math.cos',T:'Math.tan',L:'Math.log',P:'Math.exp',E:'Math.E'})[c]);
+ try{const f=new Function('x','"use strict";return ('+t+')');f(1.5);return f}catch(e){return null}}
+function evalConst(str){let t=str.toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/π/g,'pi').replace(/√/g,'sqrt');
+ t=t.replace(/sqrt/g,'S').replace(/pi/g,'P');
+ if(!t||!/^[0-9+\-*\/().SP]*$/.test(t))return null;
+ t=t.replace(/(\d|\)|P)(?=P|S|\()/g,'$1*').replace(/\)(?=\d)/g,')*').replace(/P/g,'(Math.PI)').replace(/S/g,'Math.sqrt');
+ try{const v=new Function('"use strict";return ('+t+')')();return isFinite(v)?v:null}catch(e){return null}}
+function chkPart(Pt,str){
+ if(Pt.cv!==undefined){const v=evalConst(str);if(v===null)return{ok:false,bad:true};const near=Math.abs(v-Pt.cv)<=(Pt.tol||.006)*Math.max(1,Math.abs(Pt.cv));
+  if(near&&Pt.exact&&!/pi|π|sqrt|√/i.test(str))return{ok:false,u:[v],alt:'This question asks for an <b>exact</b> answer, so leave $\\pi$ in your answer instead of writing a decimal. Use sqrt( ) or pi as needed.'};
+  return{ok:near,u:[v]}}
+ if(Pt.fn){const f=parseExpr(str);if(!f)return{ok:false,bad:true};const same=g=>[.5,1.25,2.5,4,6.5].every(d=>{const x=Pt.lo+2*Math.abs(Pt.lo)+d,a=f(x),b=g(x);return isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6*(1+Math.abs(b))});
+  if(same(Pt.fn))return{ok:true};const al=(Pt.alts||[]).find(a=>same(a.fn));return{ok:false,alt:al?al.msg:null}}
+ const u=nums(str);if(!u.length)return{ok:false,bad:true};const raw=u.slice(),a=Pt.ans.slice();if(Pt.un){u.sort((x,y)=>x-y);a.sort((x,y)=>x-y)}
+ return{ok:u.length===a.length&&u.every((v,i)=>Math.abs(v-a[i])<(Pt.tol||.011)),u:Pt.un?u:raw}}
+const kind=q=>q.mc?'mc':q.dial?'dial':q.parts?'parts':q.fn?'expr':'num';
+
+/* ---------- practice engine ---------- */
+const PTS={t1:1,t2:2,t3:3,exam:1},CL={t1:'bg-sky-100 text-sky-900',t2:'bg-indigo-100 text-indigo-900',t3:'bg-indigo-900 text-white',exam:'bg-slate-800 text-white'},LBL={t1:'Fundamental',t2:'Intermediate',t3:'Exam mastery',exam:'Exam-style'};
+let filt='all',Q=null,sel=null,done=false,mk={auto:0,tot:0};
+$('#topicSel').innerHTML='<option value="all">All topics</option>'+Object.keys(TOPICS).map(k=>`<option value="${k}">${TOPICS[k]}</option>`).join('');
+function newQ(tier,gen){const tp=$('#topicSel').value;let q,t,gf,i=0;do{t=tier||(filt==='all'?pick(['t1','t2','t3','exam']):filt);gf=(gen&&i===0)?gen:pick(GEN[t]);q=gf();i++}while(!(gen&&i===1)&&tp!=='all'&&q.tp!==tp&&i<120);q._g=gf;Q=q;Q.tier=t;sel=null;done=false;draw()}
+function draw(){const b=$('#qBox'),K=kind(Q);let inp='';
+ if(K==='mc')inp=`<div class="space-y-2" role="radiogroup" aria-label="Answer choices">${Q.mc.map((o,i)=>`<button class="opt w-full text-left border-2 border-slate-200 rounded-md p-3" role="radio" aria-checked="false" data-i="${i}">${o}</button>`).join('')}</div>`;
+ else if(K==='dial')inp=`<p class="text-sm text-slate-600 mb-2">Click or tap the circle to place your point (it snaps to the marks, 15° apart). Or use the left arrow to turn anticlockwise and the right arrow to turn clockwise.</p><canvas id="dc" class="drag" tabindex="0"></canvas><p id="dro" class="text-sm mt-2" aria-live="polite"></p>`;
+ else if(K==='parts')inp=Q.parts.map((p,i)=>`<div class="mb-3"><label for="pi${i}" class="block text-base" style="font-family:&#39;Atkinson Hyperlegible&#39;,system-ui,-apple-system,&#39;Segoe UI&#39;,Arial,sans-serif"><b>${p.lab}</b> ${p.txt} <span class="text-slate-500 text-sm">[${p.marks} mark${p.marks>1?'s':''}]</span></label><input id="pi${i}" autocomplete="off" class="mt-1 w-full sm:w-96 border-2 border-slate-300 rounded-md px-3 py-2" placeholder="${p.fn?'Type an expression, e.g. 2.5 or -3/4':'Type your answer'}"></div>`).join('');
+ else inp=`<input id="inp" autocomplete="off" aria-label="Your answer" class="w-full sm:w-96 border-2 border-slate-300 rounded-md px-3 py-2 text-base" placeholder="${K==='expr'?'Type an expression, e.g. 2.5 or -3/4':'Type your answer here'}">${K==='expr'?'<p class="text-xs text-slate-500 mt-1">Use x, ^ for powers, brackets, e^( ), sin( ), cos( ), ln( ) and sqrt( ), for example (5x+3)/(x+2). Always put brackets round the top and bottom of a fraction. Any equivalent form is accepted.</p>':''}`;
+ b.innerHTML=`<div class="flex items-center gap-2 mb-3"><span class="text-xs font-semibold rounded-full px-3 py-1 ${CL[Q.tier]}">${LBL[Q.tier]}${Q.tier==='exam'?'':' · '+PTS[Q.tier]+' pt'+(PTS[Q.tier]>1?'s':'')}</span><span class="text-xs text-slate-500">${TOPICS[Q.tp]||''}</span></div>
+ <div class="text-lg leading-relaxed mb-4" style="font-family:&#39;Atkinson Hyperlegible&#39;,system-ui,-apple-system,&#39;Segoe UI&#39;,Arial,sans-serif">${Q.q}</div>${Q.qsec?`<canvas id="qs" class="mb-4 sq" role="img" aria-label="${(Q.qalt||'Diagram of the sector').replace(/"/g,'')}"></canvas>`:''}${Q.qgr?`<canvas id="qc" class="mb-4" role="img" aria-label="${(Q.qalt||'Graph for this question').replace(/"/g,'')}"></canvas>`:''}${inp}
+ <div class="mt-4 flex flex-wrap gap-2"><button id="sub" class="rounded-md bg-indigo-900 text-white px-5 py-2 text-sm">Check my answer</button><button id="hint" class="rounded-md border border-slate-300 px-5 py-2 text-sm">Give me a hint</button><button id="skip" class="rounded-md border border-slate-300 px-5 py-2 text-sm">Different question, same level</button><span id="afterbtns" class="hidden contents"><button id="alike" class="rounded-md bg-emerald-700 text-white px-5 py-2 text-sm">Another like this one</button><button id="alvl" class="rounded-md bg-emerald-800 text-white px-5 py-2 text-sm">Another at this level</button><button id="nxt" class="rounded-md border border-emerald-700 text-emerald-800 px-5 py-2 text-sm">Next question</button></span></div><div id="hb" class="mt-3" aria-live="polite"></div><div id="fb" class="mt-4" aria-live="polite"></div>`;
+ ty(b);if(Q.qsec)sector($('#qs'),Q.qsec);if(Q.qgr){const g=Q.qgr;plot($('#qc'),g.c,{fit:fit(g.c.map(k=>[k.f,g.x0,g.x1]),g.pts),pts:g.pts,segs:g.segs})}$('#sub').onclick=mark;$('#skip').onclick=()=>newQ(Q.tier);$('#alike').onclick=()=>newQ(Q.tier,Q._g);$('#alvl').onclick=()=>newQ(Q.tier);$('#nxt').onclick=()=>newQ();
+ $('#hint').onclick=()=>{$('#hb').innerHTML=`<div class="rounded-md bg-amber-50 border border-amber-200 p-3 text-sm leading-relaxed"><b>Hint:</b> ${Q.steps[0]}</div>`;ty($('#hb'))};
+ $$('#qBox .opt').forEach(o=>o.onclick=()=>{if(done)return;sel=+o.dataset.i;$$('#qBox .opt').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});o.classList.add('sel');o.setAttribute('aria-checked','true')});
+ $$('#qBox input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')mark()}));if(K==='dial')dialInit()}
+function mark(){if(done)return;const K=kind(Q),warn=t=>{$('#fb').innerHTML=`<p class="text-sm text-amber-700">${t}</p>`};let right=false,earned=0,ms='',slip=null,slips=[];mk={auto:0,tot:0};
+ if(K==='mc'){if(sel===null)return warn('Pick an answer first.');right=sel===Q.ci;if(!right&&Q.mcwhy)slip=Q.mcwhy[sel]||null;$$('#qBox .opt').forEach((o,i)=>{if(i===Q.ci)o.classList.add('ok');else if(i===sel)o.classList.add('bad')})}
+ else if(K==='dial'){if(Q.dot===null||Q.dot===undefined)return warn('Click the circle to place your point first.');right=Q.dot===Q.dial.k;if(!right&&Q.dial.alts){const al=Q.dial.alts.find(a=>a.k===Q.dot);if(al)slip=al.msg}dialDraw(true)}
+ else if(K==='parts'){const rows=[];Q.parts.forEach((p,i)=>{p.r=chkPart(p,$('#pi'+i).value);if(!p.r.ok){const m=p.r.alt||(p.dg&&p.r.u?p.dg(p.r.u):null);if(m)slips.push(p.lab+' '+m)}const inp=$('#pi'+i);inp.classList.add(p.r.ok?'border-emerald-500':'border-red-500');
+   p.ms.forEach(m=>{mk.tot++;let got=null;if(m.auto){got=m.idx!==undefined?!!(p.r.u&&p.r.u[m.idx]!==undefined&&Math.abs(p.r.u[m.idx]-p.ans[m.idx])<.011):p.r.ok;if(got)mk.auto++}
+   rows.push(`<li class="flex gap-2 items-start"><span class="font-semibold w-8 shrink-0">${m.c}</span><span class="flex-1">${p.lab} ${m.d}</span>${m.auto?`<span class="${got?'text-emerald-700':'text-red-700'}">${got?'✓ awarded':'✗ not awarded'}</span>`:`<label class="text-xs whitespace-nowrap"><input type="checkbox" class="ms"> I did this</label>`}</li>`)})});
+  right=Q.parts.every(p=>p.r.ok);earned=mk.auto;ms=`<div class="rounded-md border border-slate-300 p-3 mb-3"><div class="font-semibold mb-2">Mark scheme: <span id="mtot"></span></div><ul class="space-y-2 text-sm">${rows.join('')}</ul><p class="text-xs text-slate-500 mt-2">Answer marks (B, A) are checked for you. Tick the method marks (M) you earned in your own working.</p></div>`}
+ else{const r=chkPart(Q,$('#inp').value);if(r.bad)return warn(K==='expr'?'I could not read that. Use x, ^, brackets, sin( ), cos( ), ln( ), e^( ) and sqrt( ), for example (5x+3)/(x+2).':'Type an answer first.');right=r.ok;if(!right)slip=r.alt||(Q.diag&&r.u?Q.diag(r.u):null);$('#inp').classList.add(right?'border-emerald-500':'border-red-500')}
+ done=true;record(Q.tp||'mix',right,K==='parts'?earned:PTS[Q.tier],K==='parts'?earned:0,slip||slips[0]||null);
+ $('#sub').classList.add('hidden');$('#hint').classList.add('hidden');$('#hb').innerHTML='';$('#skip').classList.add('hidden');$('#afterbtns').classList.remove('hidden');
+ const at=K==='parts'?Q.parts.map(p=>`${p.lab} $${p.at}$`).join(' &nbsp;&nbsp; '):(Q.at.includes('$')?Q.at:'$'+Q.at+'$');
+ const sh=right?'':(slip?[slip]:slips).map(m=>`<div class="rounded-md bg-amber-50 border border-amber-300 p-3 mb-3 text-sm leading-relaxed"><b>A common slip:</b> ${m}</div>`).join('');
+ $('#fb').innerHTML=`<div class="rounded-md p-3 mb-3 ${right?'bg-emerald-50 border border-emerald-300 text-emerald-900':'bg-red-50 border border-red-300 text-red-900'}"><b>${right?(K==='parts'?'Every answer correct. Well done.':'Correct. Well done.')+(S.st>=3?' Streak bonus: +1 point.':''):'Not quite.'}</b>${right?'':' The correct answer is '+at+'. Read through the steps below to see how to get there.'}</div>${sh}${ms}
+ <div class="rounded-md bg-slate-50 border border-slate-200 p-3"><div class="font-semibold text-indigo-950 mb-2">How to work it out</div><ol class="list-decimal ml-5 space-y-2 leading-relaxed">${Q.steps.map(x=>'<li>'+x+'</li>').join('')}</ol></div>
+ ${Q.sd?`<button id="gb" class="mt-3 rounded-md border border-slate-300 px-4 py-2 text-sm">Show this as a diagram</button><canvas id="gc" class="hidden mt-3 sq" role="img" aria-label="Diagram of the sector in the question"></canvas>`:''}`;
+ ty($('#fb'));
+ if(K==='parts'){const upd=()=>{$('#mtot').textContent=(mk.auto+$$('#fb .ms:checked').length)+' / '+mk.tot+' marks'};upd();$$('#fb .ms').forEach(c=>c.onchange=upd)}
+ const gb=$('#gb');if(gb)gb.onclick=()=>{const c=$('#gc');c.classList.toggle('hidden');const open=!c.classList.contains('hidden');gb.textContent=open?'Hide the diagram':'Show this as a diagram';if(open)sector(c,Q.sd)}}
+$$('.tier').forEach(b=>b.onclick=()=>{filt=b.dataset.tier;$$('.tier').forEach(x=>x.classList.toggle('on',x===b));newQ()});
+$('#topicSel').onchange=()=>newQ();
+
+/* ---------- spot the mistake ---------- */
+let SP=null,spDone=false;
+function newSpot(){SP=pick(SPOT)();spDone=false;spDraw()}
+function spDraw(){const b=$('#spBox');
+ b.innerHTML=`<div class="text-lg leading-relaxed mb-3" style="font-family:&#39;Atkinson Hyperlegible&#39;,system-ui,-apple-system,&#39;Segoe UI&#39;,Arial,sans-serif">${SP.q}</div><p class="text-sm text-slate-600 mb-2">Click the <b>first line that contains a mistake</b>.</p><div class="space-y-2">${SP.lines.map((l,i)=>`<button class="opt w-full text-left border-2 border-slate-200 rounded-md p-3" data-i="${i}"><span class="font-semibold text-slate-500 mr-2">Line ${i+1}:</span>${l}</button>`).join('')}</div><div id="spfb" class="mt-4" aria-live="polite"></div><button id="spn" class="hidden mt-3 rounded-md bg-emerald-700 text-white px-5 py-2 text-sm">Next one</button>`;ty(b);
+ $$('#spBox .opt').forEach(o=>o.onclick=()=>{if(spDone)return;spDone=true;const i=+o.dataset.i,ok=i===SP.bad;$$('#spBox .opt').forEach((x,j)=>{if(j===SP.bad)x.classList.add('ok');else if(j===i)x.classList.add('bad')});record(SP.tp,ok,2);
+  $('#spfb').innerHTML=`<div class="rounded-md p-3 mb-3 ${ok?'bg-emerald-50 border border-emerald-300 text-emerald-900':'bg-red-50 border border-red-300 text-red-900'}"><b>${ok?'Spotted it!':'Not that line.'}</b> The first mistake is on line ${SP.bad+1}.</div><div class="rounded-md bg-slate-50 border border-slate-200 p-3 space-y-2 leading-relaxed"><p><b>Why it is wrong:</b> ${SP.why}</p><p><b>The correct working:</b> ${SP.fix}</p></div>`;ty($('#spfb'));$('#spn').classList.remove('hidden')});
+ $('#spn').onclick=newSpot}
+
+/* ---------- tabs, accessibility, init ---------- */
+const TABS=['theory','examples','practice','spot'];
+function goTab(n){$$('.tab').forEach(x=>{const o=x.dataset.tab===n;x.classList.toggle('on',o);x.classList.toggle('bg-slate-100',!o);x.setAttribute('aria-selected',String(o))});TABS.forEach(id=>$('#'+id).classList.toggle('hidden',id!==n));if(n==='theory')drawAll($('#cards'));window.scrollTo(0,0)}
+$$('.tab').forEach(t=>{t.setAttribute('role','tab');t.onclick=()=>goTab(t.dataset.tab)});
+const PK='fm9ma0-prefs-v2';let PR={};try{PR=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+function prefs(){document.documentElement.style.fontSize=PR.big?'125%':'';document.body.classList.toggle('dark',!!PR.dark);document.body.classList.toggle('hc',!!PR.hc&&!PR.dark);$('#tdk').setAttribute('aria-pressed',String(!!PR.dark));$('#tdk').textContent=PR.dark?'Light mode':'Dark mode';$('#tsz').setAttribute('aria-pressed',String(!!PR.big));$('#tsz').textContent=PR.big?'Smaller text':'Larger text';$('#thc').setAttribute('aria-pressed',String(!!PR.hc));$('#thc').textContent=PR.hc?'Standard contrast':'High contrast';try{localStorage.setItem(PK,JSON.stringify(PR))}catch(e){}}
+$('#tsz').onclick=()=>{PR.big=!PR.big;prefs()};$('#thc').onclick=()=>{PR.hc=!PR.hc;prefs()};$('#tdk').onclick=()=>{PR.dark=!PR.dark;prefs()};
+window.addEventListener('load',()=>{if(PR.dark===undefined)PR.dark=false;ty(document.body);prefs();newQ();newSpot();stats();report()});
+window.addEventListener('resize',()=>drawAll($('#cards')));
+</script>
+</body>
+</html>
